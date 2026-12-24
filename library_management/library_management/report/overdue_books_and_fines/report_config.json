@@ -1,0 +1,20 @@
+{
+ "report_modes": [
+  "All",
+  "Overdue",
+  "Unpaid Fines",
+  "Collected Fines"
+ ],
+ "status_colors": {
+  "Overdue": "red",
+  "Unpaid": "orange",
+  "Partially Paid": "yellow",
+  "Paid": "green"
+ },
+ "chart": {
+  "height": 280,
+  "colors": [
+   "#4CAF50"
+  ]
+ }
+}

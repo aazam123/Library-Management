@@ -1,0 +1,87 @@
+{#- Layout uses tables, not flexbox: wkhtmltopdf does not render flex reliably -#}
+{%- set r = doc.get_receipt_details() -%}
+<style>
+	.receipt { max-width: 720px; margin: 0 auto; padding: 24px; border: 1px solid #d1d8dd; border-radius: 6px; color: #1f272e; font-size: 13px; }
+	.receipt table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+	.receipt td, .receipt th { vertical-align: top; }
+	.receipt .head { border-bottom: 2px solid #2490ef; }
+	.receipt .head td { padding-bottom: 12px; }
+	.receipt h2 { margin: 0; font-size: 20px; }
+	.receipt .muted { color: #6c7680; }
+	.receipt .right { text-align: right; }
+	.receipt .info td { padding: 4px 0; }
+	.receipt .info td:first-child { width: 170px; color: #6c7680; }
+	.receipt .amounts th, .receipt .amounts td { border: 1px solid #d1d8dd; padding: 8px 12px; }
+	.receipt .amounts th { background: #f4f5f6; text-align: left; }
+	.receipt .total td { font-weight: 700; background: #f9fafb; }
+	.receipt .foot { margin: 40px 0 0; }
+	.receipt .sign { width: 180px; text-align: center; border-top: 1px solid #8d99a6; padding-top: 6px; }
+</style>
+
+<div class="receipt">
+	<table class="head">
+		<tr>
+			<td>
+				<h2>{{ r.library_name | e }}</h2>
+				<div class="muted">{{ _("Fine Payment Receipt") }}</div>
+			</td>
+			<td class="right">
+				<div><strong>{{ _("Receipt No:") }}</strong> {{ doc.name }}</div>
+				<div><strong>{{ _("Date:") }}</strong> {{ r.payment_date }}</div>
+				<div><strong>{{ _("Status:") }}</strong>
+					{% if doc.docstatus == 1 %}{{ _("Submitted") }}{% elif doc.docstatus == 2 %}{{ _("Cancelled") }}{% else %}{{ _("Draft") }}{% endif %}
+				</div>
+			</td>
+		</tr>
+	</table>
+
+	<table class="info">
+		<tr>
+			<td>{{ _("Member Name") }}</td>
+			<td><strong>{{ r.member.full_name | e }}</strong> ({{ doc.member }})</td>
+		</tr>
+		<tr>
+			<td>{{ _("Email / Phone") }}</td>
+			<td>{{ (r.member.email or "-") | e }}{% if r.member.phone %} | {{ r.member.phone | e }}{% endif %}</td>
+		</tr>
+		<tr>
+			<td>{{ _("Book") }}</td>
+			<td>{{ r.book_title | e }} ({{ doc.book }})</td>
+		</tr>
+		<tr>
+			<td>{{ _("Return Transaction") }}</td>
+			<td>{{ doc.library_transaction }}</td>
+		</tr>
+		<tr>
+			<td>{{ _("Payment Mode") }}</td>
+			<td>{{ doc.payment_mode or "-" }}{% if doc.reference_no %} ({{ _("Ref:") }} {{ doc.reference_no | e }}){% endif %}</td>
+		</tr>
+	</table>
+
+	<table class="amounts">
+		<thead>
+			<tr>
+				<th>{{ _("Description") }}</th>
+				<th class="right">{{ _("Amount") }}</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr><td>{{ _("Total Late Fine") }}</td><td class="right">{{ r.fine }}</td></tr>
+			<tr><td>{{ _("Paid with this receipt") }}</td><td class="right">{{ r.paid }}</td></tr>
+			{% if r.waived %}
+			<tr><td>{{ _("Waived with this receipt") }}</td><td class="right">{{ r.waived }}</td></tr>
+			{% endif %}
+			{% if r.other_settled %}
+			<tr><td>{{ _("Settled by other receipts") }}</td><td class="right">{{ r.other_settled }}</td></tr>
+			{% endif %}
+			<tr class="total"><td>{{ _("Balance Due as on {0}").format(r.printed_on) }}</td><td class="right">{{ r.balance }}</td></tr>
+		</tbody>
+	</table>
+
+	<table class="foot">
+		<tr>
+			<td class="muted">{{ _("This is a computer-generated receipt.") }}</td>
+			<td class="sign">{{ _("Authorized Signatory") }}</td>
+		</tr>
+	</table>
+</div>

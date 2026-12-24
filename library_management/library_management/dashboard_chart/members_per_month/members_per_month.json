@@ -1,0 +1,32 @@
+{
+ "doctype": "Dashboard Chart",
+ "chart_name": "Members per Month",
+ "is_public": 1,
+ "is_standard": 1,
+ "filters_json": "[]",
+ "dynamic_filters_json": "[]",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ],
+ "chart_type": "Count",
+ "document_type": "Library Member",
+ "based_on": "creation",
+ "timeseries": 1,
+ "timespan": "Last Year",
+ "time_interval": "Monthly",
+ "type": "Bar",
+ "color": "#5E64FF",
+ "creation": "2026-12-26 10:00:00.000000",
+ "modified": "2026-12-26 10:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "name": "Members per Month"
+}

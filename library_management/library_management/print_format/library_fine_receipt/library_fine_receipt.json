@@ -1,0 +1,17 @@
+{
+ "doctype": "Print Format",
+ "name": "Library Fine Receipt",
+ "doc_type": "Library Fine Payment",
+ "module": "library_management",
+ "standard": "Yes",
+ "custom_format": 1,
+ "print_format_type": "Jinja",
+ "disabled": 0,
+ "raw_printing": 0,
+ "creation": "2026-12-27 10:00:00.000000",
+ "modified": "2026-12-27 10:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0
+}

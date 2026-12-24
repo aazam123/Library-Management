@@ -11,15 +11,15 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "library_management",
-# 		"logo": "/assets/library_management/logo.png",
-# 		"title": "library_management",
-# 		"route": "/library_management",
-# 		"has_permission": "library_management.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "library_management",
+		"logo": "/assets/library_management/images/library.svg",
+		"title": "Library Management",
+		"route": "/app/library",
+		"has_permission": "library_management.permissions.has_app_permission",
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -82,8 +82,17 @@ app_license = "mit"
 # Installation
 # ------------
 
+before_migrate = "library_management.setup.ensure_roles"
+after_migrate = [
+	"library_management.setup.ensure_settings_defaults",
+	"library_management.setup.verify_constants",
+]
+after_install = [
+	"library_management.setup.ensure_settings_defaults",
+	"library_management.setup.verify_constants",
+]
+
 # before_install = "library_management.install.before_install"
-# after_install = "library_management.install.after_install"
 
 # Uninstallation
 # ------------
@@ -164,6 +173,12 @@ app_license = "mit"
 
 # Scheduled Tasks
 # ---------------
+
+scheduler_events = {
+	"daily": [
+		"library_management.tasks.send_overdue_reminders"
+	],
+}
 
 # scheduler_events = {
 # 	"all": [

@@ -1,0 +1,23 @@
+<p>{{ _("Hi {0},").format(full_name) }}</p>
+<p>{{ intro }}</p>
+<table style="border-collapse:collapse;margin:12px 0;">
+	<thead>
+		<tr>
+			{% for heading in headings %}
+			<th style="padding:6px 10px;border:1px solid #ddd;background:#f5f5f5;">{{ heading }}</th>
+			{% endfor %}
+		</tr>
+	</thead>
+	<tbody>
+		{% for row in rows %}
+		<tr>
+			<td style="padding:6px 10px;border:1px solid #ddd;">{{ row.title }}</td>
+			<td style="padding:6px 10px;border:1px solid #ddd;">{{ row.issue_date }}</td>
+			<td style="padding:6px 10px;border:1px solid #ddd;">{{ _("{0} days").format(row.overdue_days) }}</td>
+			<td style="padding:6px 10px;border:1px solid #ddd;">{{ row.fine }}</td>
+		</tr>
+		{% endfor %}
+	</tbody>
+</table>
+<p><b>{{ _("Total Estimated Fine:") }}</b> {{ total_fine }}</p>
+<p>{{ _("Thank you,") }}<br>{{ library_name }}</p>

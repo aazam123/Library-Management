@@ -1,0 +1,22 @@
+{
+ "doctype": "Number Card",
+ "label": "Fines Pending",
+ "type": "Custom",
+ "filters_json": "[]",
+ "dynamic_filters_json": "[]",
+ "color": "#FF5858",
+ "is_public": 1,
+ "is_standard": 1,
+ "show_percentage_stats": 0,
+ "show_full_number": 0,
+ "creation": "2026-12-23 10:00:00.000000",
+ "modified": "2026-12-25 10:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "name": "Fines Pending",
+ "method": "library_management.library_management.card_methods.get_unpaid_fines",
+ "document_type": "Library Fine Payment"
+}

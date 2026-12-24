@@ -1,0 +1,31 @@
+{
+ "doctype": "Dashboard Chart",
+ "chart_name": "Payments by Mode",
+ "is_public": 1,
+ "is_standard": 1,
+ "filters_json": "[[\"Library Fine Payment\", \"docstatus\", \"=\", 1, false], [\"Library Fine Payment\", \"paid_amount\", \">\", 0, false]]",
+ "dynamic_filters_json": "[]",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ],
+ "chart_type": "Group By",
+ "document_type": "Library Fine Payment",
+ "group_by_type": "Count",
+ "group_by_based_on": "payment_mode",
+ "number_of_groups": 0,
+ "type": "Donut",
+ "timeseries": 0,
+ "creation": "2026-12-26 10:00:00.000000",
+ "modified": "2026-12-26 10:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "name": "Payments by Mode"
+}

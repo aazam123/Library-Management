@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "creation": "2026-12-22 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "loan_period",
+  "fine_per_day",
+  "max_books_allowed",
+  "reminder_section",
+  "send_overdue_reminders",
+  "library_name",
+  "reminder_subject",
+  "reminder_intro",
+  "receipt_section",
+  "send_fine_receipts",
+  "receipt_subject",
+  "receipt_message"
+ ],
+ "fields": [
+  {
+   "default": "14",
+   "fieldname": "loan_period",
+   "fieldtype": "Int",
+   "label": "Loan Period (Days)"
+  },
+  {
+   "default": "10",
+   "fieldname": "fine_per_day",
+   "fieldtype": "Currency",
+   "label": "Fine Per Day"
+  },
+  {
+   "default": "3",
+   "description": "Maximum books a member can hold at once",
+   "fieldname": "max_books_allowed",
+   "fieldtype": "Int",
+   "label": "Max Books Per Member"
+  },
+  {
+   "fieldname": "reminder_section",
+   "fieldtype": "Section Break",
+   "label": "Overdue Reminder Email"
+  },
+  {
+   "default": "1",
+   "description": "Send the daily overdue reminder email to members",
+   "fieldname": "send_overdue_reminders",
+   "fieldtype": "Check",
+   "label": "Send Overdue Reminders"
+  },
+  {
+   "default": "Library",
+   "description": "Used in the reminder email greeting and signature",
+   "fieldname": "library_name",
+   "fieldtype": "Data",
+   "label": "Library Name"
+  },
+  {
+   "default": "Reminder: Overdue Library Book(s)",
+   "fieldname": "reminder_subject",
+   "fieldtype": "Data",
+   "label": "Reminder Subject"
+  },
+  {
+   "default": "This is a friendly reminder that the following library book(s) are overdue. Please return them soon to avoid additional late fees:",
+   "fieldname": "reminder_intro",
+   "fieldtype": "Small Text",
+   "label": "Reminder Message"
+  },
+  {
+   "fieldname": "receipt_section",
+   "fieldtype": "Section Break",
+   "label": "Fine Receipt Email"
+  },
+  {
+   "default": "1",
+   "description": "Email the PDF receipt to the member when a fine payment is submitted",
+   "fieldname": "send_fine_receipts",
+   "fieldtype": "Check",
+   "label": "Send Fine Receipts"
+  },
+  {
+   "default": "Fine Payment Receipt",
+   "description": "The receipt number is added after this",
+   "fieldname": "receipt_subject",
+   "fieldtype": "Data",
+   "label": "Receipt Subject"
+  },
+  {
+   "default": "Please find your library fine receipt attached.",
+   "fieldname": "receipt_message",
+   "fieldtype": "Small Text",
+   "label": "Receipt Message"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-23 20:53:57.346521",
+ "modified_by": "Administrator",
+ "module": "library_management",
+ "name": "Library Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Librarian"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
