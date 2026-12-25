@@ -1,0 +1,32 @@
+{
+ "doctype": "Dashboard Chart",
+ "name": "Reservations by Status",
+ "chart_name": "Reservations by Status",
+ "module": "library_management",
+ "document_type": "Library Reservation",
+ "is_public": 1,
+ "is_standard": 1,
+ "dynamic_filters_json": "[]",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ],
+ "chart_type": "Group By",
+ "group_by_type": "Count",
+ "group_by_based_on": "status",
+ "number_of_groups": 0,
+ "type": "Donut",
+ "timeseries": 0,
+ "filters_json": "[]",
+ "creation": "2026-12-25 12:30:00.000000",
+ "modified": "2026-12-25 16:13:10.329197",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "custom_options": "{\"colors\": [\"#5E64FF\", \"#29CD42\", \"#FFA00A\", \"#FF5858\", \"#E34AA6\", \"#15CCEF\"]}"
+}

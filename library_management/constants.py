@@ -18,6 +18,12 @@ class DocTypes:
 	TRANSACTION = "Library Transaction"
 	FINE_PAYMENT = "Library Fine Payment"
 	SETTINGS = "Library Settings"
+	RESERVATION = "Library Reservation"
+	STOCK_ENTRY = "Library Stock Entry"
+	BOOK_REQUEST = "Library Book Request"
+	BOOK_REVIEW = "Library Book Review"
+	NOTICE = "Library Notice"
+	MEMBERSHIP_RENEWAL = "Library Membership Renewal"
 
 
 class Tables:
@@ -28,6 +34,8 @@ class Tables:
 	MEMBERSHIP = f"`tab{DocTypes.MEMBERSHIP}`"
 	TRANSACTION = f"`tab{DocTypes.TRANSACTION}`"
 	FINE_PAYMENT = f"`tab{DocTypes.FINE_PAYMENT}`"
+	RESERVATION = f"`tab{DocTypes.RESERVATION}`"
+	BOOK_REVIEW = f"`tab{DocTypes.BOOK_REVIEW}`"
 
 
 class TxType:
@@ -38,6 +46,7 @@ class TxType:
 class BookStatus:
 	AVAILABLE = "Available"
 	ISSUED = "Issued"
+	UNAVAILABLE = "Unavailable"
 
 
 class FineStatus:
@@ -46,6 +55,34 @@ class FineStatus:
 	PARTIALLY_PAID = "Partially Paid"
 	PAID = "Paid"
 	WAIVED = "Waived"
+
+
+class ReservationStatus:
+	RESERVED = "Reserved"
+	FULFILLED = "Fulfilled"
+	EXPIRED = "Expired"
+	CANCELLED = "Cancelled"
+
+
+class RenewalStatus:
+	DRAFT = "Draft"
+	RENEWED = "Renewed"
+	CANCELLED = "Cancelled"
+
+
+class StockEntryType:
+	PURCHASE = "Purchase"
+	DAMAGED = "Damaged"
+	LOST = "Lost"
+	FOUND = "Found"
+
+
+class BookRequestStatus:
+	PENDING = "Pending"
+	APPROVED = "Approved"
+	ORDERED = "Ordered"
+	RECEIVED = "Received"
+	REJECTED = "Rejected"
 
 
 class ReportRow:
@@ -67,4 +104,8 @@ OPTION_SOURCES = {
 	TxType: (DocTypes.TRANSACTION, "type"),
 	BookStatus: (DocTypes.BOOK, "status"),
 	FineStatus: (DocTypes.TRANSACTION, "fine_status"),
+	ReservationStatus: (DocTypes.RESERVATION, "status"),
+	StockEntryType: (DocTypes.STOCK_ENTRY, "entry_type"),
+	BookRequestStatus: (DocTypes.BOOK_REQUEST, "status"),
+	RenewalStatus: (DocTypes.MEMBERSHIP_RENEWAL, "status"),
 }

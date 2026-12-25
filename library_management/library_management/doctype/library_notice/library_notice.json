@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "autoname": "format:NOT-{#####}",
+ "creation": "2026-12-25 11:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "notice_type",
+  "publish_from",
+  "publish_to",
+  "message",
+  "is_pinned",
+  "send_email",
+  "emailed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notice_type",
+   "fieldtype": "Select",
+   "label": "Notice Type",
+   "options": "General\nHoliday\nNew Arrival\nEvent\nPolicy",
+   "default": "General",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "publish_from",
+   "fieldtype": "Date",
+   "label": "Publish From",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "publish_to",
+   "fieldtype": "Date",
+   "label": "Publish To",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Message",
+   "reqd": 1
+  },
+  {
+   "fieldname": "is_pinned",
+   "fieldtype": "Check",
+   "label": "Pinned",
+   "default": "0",
+   "description": "Show above other notices on the portal"
+  },
+  {
+   "fieldname": "send_email",
+   "fieldtype": "Check",
+   "label": "Send Email",
+   "default": "0",
+   "description": "Email members with an active membership once, on the Publish From date"
+  },
+  {
+   "fieldname": "emailed_on",
+   "fieldtype": "Datetime",
+   "label": "Emailed On",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "emailed_on"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-25 11:32:51.145686",
+ "modified_by": "Administrator",
+ "module": "library_management",
+ "name": "Library Notice",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "Librarian"
+  }
+ ],
+ "search_fields": "title,notice_type",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

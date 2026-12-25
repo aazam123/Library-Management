@@ -3,18 +3,11 @@ import json
 import frappe
 
 from library_management.constants import (
-	LIBRARIAN_ROLE,
 	MODULE,
 	OPTION_SOURCES,
 	DocTypes,
 	ReportMode,
 )
-
-
-def ensure_roles():
-	"""Roles must exist before DocType permissions referencing them are synced."""
-	if not frappe.db.exists("Role", LIBRARIAN_ROLE):
-		frappe.get_doc(doctype="Role", role_name=LIBRARIAN_ROLE, desk_access=1).insert(ignore_permissions=True)
 
 
 def ensure_settings_defaults():

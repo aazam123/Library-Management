@@ -1,0 +1,109 @@
+{% extends "templates/web.html" %}
+
+{% macro money(amount) %}{{ frappe.format(amount, {"fieldtype": "Currency"}) }}{% endmacro %}
+
+{% macro card(label, value, class="") %}
+<div class="col-md-4 mb-2">
+	<div class="card">
+		<div class="card-body">
+			<div class="text-muted small">{{ label }}</div>
+			<div class="h5 mb-0 {{ class }}">{{ value }}</div>
+		</div>
+	</div>
+</div>
+{% endmacro %}
+
+{% block page_content %}
+<div class="py-4">
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<h2 class="m-0">{{ _("My Library") }}</h2>
+		<a href="/books" class="btn btn-default btn-sm">{{ _("Browse Catalog") }}</a>
+	</div>
+
+	{% if is_guest %}
+	<div class="alert alert-warning">
+		<a href="/login?redirect-to=/my-library">{{ _("Log in to see your issued books and fines.") }}</a>
+	</div>
+	{% elif not member %}
+	<div class="alert alert-danger">
+		{{ _("Your login is not linked to a Library Member. Please contact the librarian.") }}
+	</div>
+	{% else %}
+	<div class="row mb-4">
+		{{ card(_("Member"), member.full_name | e) }}
+		{{ card(_("Currently Issued"), issued_books | length) }}
+		{{ card(_("Fines Due"), money(total_due), "text-danger" if total_due else "text-success") }}
+	</div>
+
+	<h4>{{ _("Currently Issued Books") }}</h4>
+	{% if issued_books %}
+	<div class="table-responsive mb-5">
+		<table class="table table-bordered" id="issued-books">
+			<thead class="thead-light">
+				<tr>
+					<th>{{ _("Book ID") }}</th>
+					<th>{{ _("Title") }}</th>
+					<th>{{ _("Issued On") }}</th>
+					<th>{{ _("Due Date") }}</th>
+					<th>{{ _("Status") }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for b in issued_books %}
+				<tr>
+					<td>{{ b.book | e }}</td>
+					<td><strong>{{ (b.title or b.book) | e }}</strong></td>
+					<td>{{ frappe.format_date(b.tx_date) }}</td>
+					<td>{{ frappe.format_date(b.due_date) if b.due_date else "-" }}</td>
+					<td>
+						{% if b.overdue_days %}
+						<span class="badge badge-danger">{{ _("Overdue by {0} days").format(b.overdue_days) }}</span>
+						{% else %}
+						<span class="badge badge-success">{{ _("On Time") }}</span>
+						{% endif %}
+					</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% else %}
+	<p class="text-muted mb-5">{{ _("You have no books issued right now.") }}</p>
+	{% endif %}
+
+	<h4>{{ _("Unpaid Fines") }}</h4>
+	{% if unpaid_fines %}
+	<div class="table-responsive">
+		<table class="table table-bordered" id="unpaid-fines">
+			<thead class="thead-light">
+				<tr>
+					<th>{{ _("Book") }}</th>
+					<th>{{ _("Returned On") }}</th>
+					<th class="text-right">{{ _("Fine") }}</th>
+					<th class="text-right">{{ _("Paid") }}</th>
+					<th class="text-right">{{ _("Waived") }}</th>
+					<th class="text-right">{{ _("Due") }}</th>
+					<th>{{ _("Status") }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for f in unpaid_fines %}
+				<tr>
+					<td><strong>{{ (f.title or f.book) | e }}</strong><br><small class="text-muted">{{ f.name }}</small></td>
+					<td>{{ frappe.format_date(f.date) }}</td>
+					<td class="text-right">{{ money(f.fine_amount) }}</td>
+					<td class="text-right">{{ money(f.paid) }}</td>
+					<td class="text-right">{{ money(f.waived) }}</td>
+					<td class="text-right"><strong>{{ money(f.due) }}</strong></td>
+					<td><span class="badge badge-warning">{{ _(f.fine_status) }}</span></td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% else %}
+	<p class="text-muted">{{ _("You have no unpaid fines.") }}</p>
+	{% endif %}
+	{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+ "doctype": "Number Card",
+ "name": "Expired Notices",
+ "label": "Expired Notices",
+ "type": "Document Type",
+ "document_type": "Library Notice",
+ "function": "Count",
+ "color": "#8D99A6",
+ "is_public": 1,
+ "is_standard": 1,
+ "show_percentage_stats": 0,
+ "show_full_number": 0,
+ "filters_json": "[]",
+ "dynamic_filters_json": "[[\"Library Notice\", \"publish_to\", \"<\", \"frappe.datetime.get_today()\"]]",
+ "creation": "2026-12-25 11:42:46.000000",
+ "modified": "2026-12-25 11:42:46.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management"
+}

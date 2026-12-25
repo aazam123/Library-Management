@@ -1,130 +1,4 @@
 {
- "doctype": "Workspace",
- "name": "Library Management",
- "label": "Library Management",
- "title": "Library Management",
- "public": 1,
- "is_hidden": 0,
- "icon": "folder-normal",
- "indicator_color": "green",
- "sequence_id": 2,
- "hide_custom": 0,
- "for_user": "",
- "parent_page": "",
- "module": "library_management",
- "content": "[{\"id\": \"b1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Books</b></span>\", \"col\": 12}}, {\"id\": \"b2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Books\", \"col\": 4}}, {\"id\": \"b3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Available Books\", \"col\": 4}}, {\"id\": \"b4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Issued Books\", \"col\": 4}}, {\"id\": \"b5\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Books by Status\", \"col\": 6}}, {\"id\": \"b6\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Books Added per Month\", \"col\": 6}}, {\"id\": \"b7\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b8\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Members & Memberships</b></span>\", \"col\": 12}}, {\"id\": \"b9\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Members\", \"col\": 3}}, {\"id\": \"b10\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"New Members This Month\", \"col\": 3}}, {\"id\": \"b11\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Memberships\", \"col\": 3}}, {\"id\": \"b12\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unpaid Memberships\", \"col\": 3}}, {\"id\": \"b13\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Members per Month\", \"col\": 6}}, {\"id\": \"b14\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Memberships per Month\", \"col\": 6}}, {\"id\": \"b15\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b16\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Transactions</b></span>\", \"col\": 12}}, {\"id\": \"b17\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Transactions\", \"col\": 3}}, {\"id\": \"b18\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Books Issued\", \"col\": 3}}, {\"id\": \"b19\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Books Returned\", \"col\": 3}}, {\"id\": \"b20\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Books\", \"col\": 3}}, {\"id\": \"b21\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Transactions by Type\", \"col\": 4}}, {\"id\": \"b22\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Transactions per Month\", \"col\": 8}}, {\"id\": \"b23\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b24\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Fines & Payments</b></span>\", \"col\": 12}}, {\"id\": \"b25\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fines Collected\", \"col\": 3}}, {\"id\": \"b26\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fines Pending\", \"col\": 3}}, {\"id\": \"b27\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fines Waived\", \"col\": 3}}, {\"id\": \"b28\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Payments\", \"col\": 3}}, {\"id\": \"b29\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fines by Status\", \"col\": 4}}, {\"id\": \"b30\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Payments by Mode\", \"col\": 4}}, {\"id\": \"b31\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fines per Month\", \"col\": 4}}, {\"id\": \"b32\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b33\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Links</b></span>\", \"col\": 12}}, {\"id\": \"b34\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters\", \"col\": 3}}, {\"id\": \"b35\", \"type\": \"card\", \"data\": {\"card_name\": \"Transactions\", \"col\": 3}}, {\"id\": \"b36\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 3}}, {\"id\": \"b37\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 3}}]",
- "links": [
-  {
-   "type": "Card Break",
-   "label": "Masters",
-   "hidden": 0,
-   "is_query_report": 0,
-   "onboard": 0,
-   "link_count": 2
-  },
-  {
-   "type": "Link",
-   "label": "Book",
-   "link_to": "Book",
-   "link_type": "DocType",
-   "hidden": 0,
-   "onboard": 0,
-   "is_query_report": 0,
-   "dependencies": "",
-   "link_count": 0
-  },
-  {
-   "type": "Link",
-   "label": "Library Member",
-   "link_to": "Library Member",
-   "link_type": "DocType",
-   "hidden": 0,
-   "onboard": 0,
-   "is_query_report": 0,
-   "dependencies": "",
-   "link_count": 0
-  },
-  {
-   "type": "Card Break",
-   "label": "Transactions",
-   "hidden": 0,
-   "is_query_report": 0,
-   "onboard": 0,
-   "link_count": 3
-  },
-  {
-   "type": "Link",
-   "label": "Library Membership",
-   "link_to": "Library Membership",
-   "link_type": "DocType",
-   "hidden": 0,
-   "onboard": 0,
-   "is_query_report": 0,
-   "dependencies": "",
-   "link_count": 0
-  },
-  {
-   "type": "Link",
-   "label": "Library Transaction",
-   "link_to": "Library Transaction",
-   "link_type": "DocType",
-   "hidden": 0,
-   "onboard": 0,
-   "is_query_report": 0,
-   "dependencies": "",
-   "link_count": 0
-  },
-  {
-   "type": "Link",
-   "label": "Library Fine Payment",
-   "link_to": "Library Fine Payment",
-   "link_type": "DocType",
-   "hidden": 0,
-   "onboard": 0,
-   "is_query_report": 0,
-   "dependencies": "",
-   "link_count": 0
-  },
-  {
-   "type": "Card Break",
-   "label": "Reports",
-   "hidden": 0,
-   "is_query_report": 0,
-   "onboard": 0,
-   "link_count": 1
-  },
-  {
-   "type": "Link",
-   "label": "Overdue Books and Fines",
-   "link_to": "Overdue Books and Fines",
-   "link_type": "Report",
-   "hidden": 0,
-   "onboard": 0,
-   "is_query_report": 1,
-   "dependencies": "Library Transaction",
-   "link_count": 0
-  },
-  {
-   "type": "Card Break",
-   "label": "Setup",
-   "hidden": 0,
-   "is_query_report": 0,
-   "onboard": 0,
-   "link_count": 1
-  },
-  {
-   "type": "Link",
-   "label": "Library Settings",
-   "link_to": "Library Settings",
-   "link_type": "DocType",
-   "hidden": 0,
-   "onboard": 0,
-   "is_query_report": 0,
-   "dependencies": "",
-   "link_count": 0
-  }
- ],
- "shortcuts": [],
  "charts": [
   {
    "chart_name": "Books by Status",
@@ -161,72 +35,368 @@
   {
    "chart_name": "Fines per Month",
    "label": "Fines per Month"
+  },
+  {
+   "label": "Stock Entries by Type",
+   "chart_name": "Stock Entries by Type"
+  },
+  {
+   "label": "Stock Entries per Month",
+   "chart_name": "Stock Entries per Month"
+  },
+  {
+   "label": "Book Requests by Status",
+   "chart_name": "Book Requests by Status"
+  },
+  {
+   "label": "Book Requests per Month",
+   "chart_name": "Book Requests per Month"
   }
  ],
+ "content": "[{\"id\":\"tab_b3\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Books</b></span>\",\"col\":12}},{\"id\":\"tab_b4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Books\",\"col\":4}},{\"id\":\"tab_b5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Available Books\",\"col\":4}},{\"id\":\"tab_b6\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Issued Books\",\"col\":4}},{\"id\":\"tab_b7\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Books by Status\",\"col\":6}},{\"id\":\"tab_b8\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Books Added per Month\",\"col\":6}},{\"id\":\"tab_b10\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"New Book\",\"col\":4}},{\"id\":\"tab_b11\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Books\",\"col\":4}},{\"id\":\"tab_b12\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Book Stock Balance\",\"col\":4}},{\"id\":\"tab_b13\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Recent Books\",\"col\":12}},{\"id\":\"sp_mgmt_1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tab_b14\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Members</b></span>\",\"col\":12}},{\"id\":\"tab_b15\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Members\",\"col\":6}},{\"id\":\"tab_b16\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"New Members This Month\",\"col\":6}},{\"id\":\"tab_b17\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Members per Month\",\"col\":12}},{\"id\":\"tab_b19\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"New Member\",\"col\":6}},{\"id\":\"tab_b20\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Members\",\"col\":6}},{\"id\":\"tab_b21\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Recent Members\",\"col\":12}},{\"id\":\"sp_mgmt_2\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tab_b22\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Memberships</b></span>\",\"col\":12}},{\"id\":\"tab_b23\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Memberships\",\"col\":6}},{\"id\":\"tab_b24\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Unpaid Memberships\",\"col\":6}},{\"id\":\"tab_b25\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Memberships per Month\",\"col\":12}},{\"id\":\"tab_b27\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"New Membership\",\"col\":4}},{\"id\":\"tab_b28\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Memberships\",\"col\":4}},{\"id\":\"ren_new\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Renew Membership\",\"col\":4}},{\"id\":\"ren_all\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Renewals\",\"col\":4}},{\"id\":\"tab_b29\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Recent Memberships\",\"col\":12}},{\"id\":\"sp_mgmt_3\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tab_b30\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Transactions</b></span>\",\"col\":12}},{\"id\":\"tab_b31\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Transactions\",\"col\":3}},{\"id\":\"tab_b32\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Books Issued\",\"col\":3}},{\"id\":\"tab_b33\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Books Returned\",\"col\":3}},{\"id\":\"tab_b34\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Overdue Books\",\"col\":3}},{\"id\":\"n1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Reservations\",\"col\":12}},{\"id\":\"tab_b35\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Transactions by Type\",\"col\":6}},{\"id\":\"tab_b36\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Transactions per Month\",\"col\":6}},{\"id\":\"tab_b38\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"New Transaction\",\"col\":4}},{\"id\":\"tab_b39\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Transactions\",\"col\":4}},{\"id\":\"tab_b40\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Overdue Books and Fines\",\"col\":4}},{\"id\":\"tab_b41\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Recent Transactions\",\"col\":12}},{\"id\":\"sp_mgmt_4\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tab_b42\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Fine Payments</b></span>\",\"col\":12}},{\"id\":\"tab_b43\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Fines Collected\",\"col\":3}},{\"id\":\"tab_b44\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Fines Pending\",\"col\":3}},{\"id\":\"tab_b45\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Fines Waived\",\"col\":3}},{\"id\":\"tab_b46\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Payments\",\"col\":3}},{\"id\":\"n2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Unpaid Fine Transactions\",\"col\":12}},{\"id\":\"tab_b47\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Fines by Status\",\"col\":6}},{\"id\":\"tab_b48\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Payments by Mode\",\"col\":6}},{\"id\":\"tab_b49\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Fines per Month\",\"col\":12}},{\"id\":\"tab_b51\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"New Fine Payment\",\"col\":4}},{\"id\":\"tab_b52\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Fine Payments\",\"col\":4}},{\"id\":\"tab_b53\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Overdue Books and Fines\",\"col\":4}},{\"id\":\"tab_b54\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Recent Fine Payments\",\"col\":12}},{\"id\":\"sp_mgmt_5\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tab_b69\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Stock Entries</b></span>\",\"col\":12}},{\"id\":\"tab_b70\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Stock Entries\",\"col\":3}},{\"id\":\"tab_b71\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Copies Purchased\",\"col\":3}},{\"id\":\"tab_b72\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Copies Damaged\",\"col\":3}},{\"id\":\"tab_b73\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Copies Lost\",\"col\":3}},{\"id\":\"tab_b74\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Stock Entries by Type\",\"col\":6}},{\"id\":\"tab_b75\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Stock Entries per Month\",\"col\":6}},{\"id\":\"tab_b77\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"New Stock Entry\",\"col\":4}},{\"id\":\"tab_b78\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Stock Entries\",\"col\":4}},{\"id\":\"tab_b79\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Book Stock Balance\",\"col\":4}},{\"id\":\"tab_b80\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Recent Stock Entries\",\"col\":12}},{\"id\":\"sp_mgmt_6\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tab_b81\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Book Requests</b></span>\",\"col\":12}},{\"id\":\"tab_b82\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Pending Requests\",\"col\":3}},{\"id\":\"tab_b83\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Approved Requests\",\"col\":3}},{\"id\":\"tab_b84\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Ordered Requests\",\"col\":3}},{\"id\":\"tab_b85\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Received Requests\",\"col\":3}},{\"id\":\"tab_b86\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Book Requests by Status\",\"col\":6}},{\"id\":\"tab_b87\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Book Requests per Month\",\"col\":6}},{\"id\":\"tab_b89\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"New Book Request\",\"col\":4}},{\"id\":\"tab_b90\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"All Book Requests\",\"col\":4}},{\"id\":\"tab_b91\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Book Requests Summary\",\"col\":4}},{\"id\":\"tab_b92\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Recent Book Requests\",\"col\":12}},{\"id\":\"sp_mgmt_7\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tab_b122\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports</b></span>\",\"col\":12}},{\"id\":\"tab_b124\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Overdue Books and Fines\",\"col\":4}},{\"id\":\"tab_b125\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Book Stock Balance\",\"col\":4}},{\"id\":\"tab_b126\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Book Requests Summary\",\"col\":4}},{\"id\":\"sp_links\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"b33\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Quick Links</b></span>\",\"col\":12}},{\"id\":\"req1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Book Request\",\"col\":6}},{\"id\":\"rev_sc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Book Review\",\"col\":6}},{\"id\":\"notice_sc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Notice\",\"col\":6}},{\"id\":\"ren_sc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Membership Renewal\",\"col\":6}},{\"id\":\"b34\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":3}},{\"id\":\"b35\",\"type\":\"card\",\"data\":{\"card_name\":\"Transactions\",\"col\":3}},{\"id\":\"b36\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":3}},{\"id\":\"b37\",\"type\":\"card\",\"data\":{\"card_name\":\"Setup\",\"col\":3}}]",
+ "creation": "2026-12-24 11:53:42.218194",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "folder-normal",
+ "idx": 0,
+ "indicator_color": "purple",
+ "is_hidden": 0,
+ "label": "Library Management",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Masters",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Book",
+   "link_count": 0,
+   "link_to": "Book",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Member",
+   "link_count": 0,
+   "link_to": "Library Member",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transactions",
+   "link_count": 9,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Membership",
+   "link_count": 0,
+   "link_to": "Library Membership",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Membership Renewal",
+   "link_count": 0,
+   "link_to": "Library Membership Renewal",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Transaction",
+   "link_count": 0,
+   "link_to": "Library Transaction",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Fine Payment",
+   "link_count": 0,
+   "link_to": "Library Fine Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Reservation",
+   "link_count": 0,
+   "link_to": "Library Reservation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Stock Entry",
+   "link_count": 0,
+   "link_to": "Library Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Book Request",
+   "link_count": 0,
+   "link_to": "Library Book Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Book Review",
+   "link_count": 0,
+   "link_to": "Library Book Review",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Notice",
+   "link_count": 0,
+   "link_to": "Library Notice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "Library Transaction",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Overdue Books and Fines",
+   "link_count": 0,
+   "link_to": "Overdue Books and Fines",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "Library Book Request",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Library Book Requests Summary",
+   "link_count": 0,
+   "link_to": "Library Book Requests Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Settings",
+   "link_count": 0,
+   "link_to": "Library Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-25 16:35:13.000000",
+ "modified_by": "Administrator",
+ "module": "library_management",
+ "name": "Library Management",
  "number_cards": [
   {
-   "number_card_name": "Total Books",
-   "label": "Total Books"
+   "label": "Total Books",
+   "number_card_name": "Total Books"
   },
   {
-   "number_card_name": "Available Books",
-   "label": "Available Books"
+   "label": "Available Books",
+   "number_card_name": "Available Books"
   },
   {
-   "number_card_name": "Issued Books",
-   "label": "Issued Books"
+   "label": "Issued Books",
+   "number_card_name": "Issued Books"
   },
   {
-   "number_card_name": "Total Members",
-   "label": "Total Members"
+   "label": "Total Members",
+   "number_card_name": "Total Members"
   },
   {
-   "number_card_name": "New Members This Month",
-   "label": "New Members This Month"
+   "label": "New Members This Month",
+   "number_card_name": "New Members This Month"
   },
   {
-   "number_card_name": "Active Memberships",
-   "label": "Active Memberships"
+   "label": "Active Memberships",
+   "number_card_name": "Active Memberships"
   },
   {
-   "number_card_name": "Unpaid Memberships",
-   "label": "Unpaid Memberships"
+   "label": "Unpaid Memberships",
+   "number_card_name": "Unpaid Memberships"
   },
   {
-   "number_card_name": "Total Transactions",
-   "label": "Total Transactions"
+   "label": "Total Transactions",
+   "number_card_name": "Total Transactions"
   },
   {
-   "number_card_name": "Books Issued",
-   "label": "Books Issued"
+   "label": "Books Issued",
+   "number_card_name": "Books Issued"
   },
   {
-   "number_card_name": "Books Returned",
-   "label": "Books Returned"
+   "label": "Books Returned",
+   "number_card_name": "Books Returned"
   },
   {
-   "number_card_name": "Overdue Books",
-   "label": "Overdue Books"
+   "label": "Overdue Books",
+   "number_card_name": "Overdue Books"
   },
   {
-   "number_card_name": "Fines Collected",
-   "label": "Fines Collected"
+   "label": "Active Reservations",
+   "number_card_name": "Active Reservations"
   },
   {
-   "number_card_name": "Fines Pending",
-   "label": "Fines Pending"
+   "label": "Fines Collected",
+   "number_card_name": "Fines Collected"
   },
   {
-   "number_card_name": "Fines Waived",
-   "label": "Fines Waived"
+   "label": "Fines Pending",
+   "number_card_name": "Fines Pending"
   },
   {
-   "number_card_name": "Total Payments",
-   "label": "Total Payments"
+   "label": "Fines Waived",
+   "number_card_name": "Fines Waived"
+  },
+  {
+   "label": "Total Payments",
+   "number_card_name": "Total Payments"
+  },
+  {
+   "label": "Unpaid Fine Transactions",
+   "number_card_name": "Unpaid Fine Transactions"
+  },
+  {
+   "label": "Total Stock Entries",
+   "number_card_name": "Total Stock Entries"
+  },
+  {
+   "label": "Copies Purchased",
+   "number_card_name": "Copies Purchased"
+  },
+  {
+   "label": "Copies Damaged",
+   "number_card_name": "Copies Damaged"
+  },
+  {
+   "label": "Copies Lost",
+   "number_card_name": "Copies Lost"
+  },
+  {
+   "label": "Pending Requests",
+   "number_card_name": "Pending Requests"
+  },
+  {
+   "label": "Approved Requests",
+   "number_card_name": "Approved Requests"
+  },
+  {
+   "label": "Ordered Requests",
+   "number_card_name": "Ordered Requests"
+  },
+  {
+   "label": "Received Requests",
+   "number_card_name": "Received Requests"
   }
  ],
- "quick_lists": [],
- "custom_blocks": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [
+  {
+   "document_type": "Book",
+   "label": "Recent Books",
+   "quick_list_filter": "[]"
+  },
+  {
+   "document_type": "Library Member",
+   "label": "Recent Members",
+   "quick_list_filter": "[]"
+  },
+  {
+   "document_type": "Library Membership",
+   "label": "Recent Memberships",
+   "quick_list_filter": "[]"
+  },
+  {
+   "document_type": "Library Transaction",
+   "label": "Recent Transactions",
+   "quick_list_filter": "[]"
+  },
+  {
+   "document_type": "Library Fine Payment",
+   "label": "Recent Fine Payments",
+   "quick_list_filter": "[]"
+  },
+  {
+   "document_type": "Library Stock Entry",
+   "label": "Recent Stock Entries",
+   "quick_list_filter": "[]"
+  },
+  {
+   "document_type": "Library Book Request",
+   "label": "Recent Book Requests",
+   "quick_list_filter": "[]"
+  }
+ ],
  "roles": [
   {
    "role": "System Manager"
@@ -235,10 +405,176 @@
    "role": "Librarian"
   }
  ],
- "creation": "2026-12-25 12:00:00.000000",
- "modified": "2026-12-26 10:00:00.000000",
- "modified_by": "Administrator",
- "owner": "Administrator",
- "docstatus": 0,
- "idx": 0
+ "sequence_id": 2.0,
+ "shortcuts": [
+  {
+   "type": "DocType",
+   "link_to": "Book",
+   "label": "New Book",
+   "doc_view": "New",
+   "color": "Blue"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Book",
+   "label": "All Books",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Book\", \"name\", \"is\", \"set\"]]"
+  },
+  {
+   "type": "Report",
+   "link_to": "Book Stock Balance",
+   "label": "Book Stock Balance",
+   "color": "Red"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Member",
+   "label": "New Member",
+   "doc_view": "New",
+   "color": "Blue"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Member",
+   "label": "All Members",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Member\", \"name\", \"is\", \"set\"]]"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Membership",
+   "label": "New Membership",
+   "doc_view": "New",
+   "color": "Blue"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Membership",
+   "label": "All Memberships",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Membership\", \"name\", \"is\", \"set\"]]"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Membership Renewal",
+   "label": "Renew Membership",
+   "doc_view": "New",
+   "color": "Green"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Membership Renewal",
+   "label": "All Renewals",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Membership Renewal\", \"name\", \"is\", \"set\"]]"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Transaction",
+   "label": "New Transaction",
+   "doc_view": "New",
+   "color": "Blue"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Transaction",
+   "label": "All Transactions",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Transaction\", \"name\", \"is\", \"set\"]]"
+  },
+  {
+   "color": "Red",
+   "label": "Overdue Books and Fines",
+   "link_to": "Overdue Books and Fines",
+   "report_ref_doctype": "Library Transaction",
+   "type": "Report"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Fine Payment",
+   "label": "New Fine Payment",
+   "doc_view": "New",
+   "color": "Blue"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Fine Payment",
+   "label": "All Fine Payments",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Fine Payment\", \"name\", \"is\", \"set\"]]"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Stock Entry",
+   "label": "New Stock Entry",
+   "doc_view": "New",
+   "color": "Blue"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Stock Entry",
+   "label": "All Stock Entries",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Stock Entry\", \"name\", \"is\", \"set\"]]"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Book Request",
+   "label": "New Book Request",
+   "doc_view": "New",
+   "color": "Blue"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Book Request",
+   "label": "All Book Requests",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Book Request\", \"name\", \"is\", \"set\"]]"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Library Book Requests Summary",
+   "link_to": "Library Book Requests Summary",
+   "report_ref_doctype": "Library Book Request",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Library Book Request",
+   "link_to": "Library Book Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Library Book Review",
+   "link_to": "Library Book Review",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Library Notice",
+   "link_to": "Library Notice",
+   "type": "DocType"
+  },
+  {
+   "type": "URL",
+   "url": "/app/library-membership-renewals",
+   "label": "Library Membership Renewal",
+   "color": "Green"
+  }
+ ],
+ "title": "Library Management"
 }

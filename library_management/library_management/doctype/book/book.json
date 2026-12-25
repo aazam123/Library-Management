@@ -8,7 +8,14 @@
   "title",
   "author",
   "isbn",
-  "status"
+  "status",
+  "reserved_for",
+  "reservation_expiry",
+  "total_copies",
+  "damaged_copies",
+  "lost_copies",
+  "average_rating",
+  "review_count"
  ],
  "fields": [
   {
@@ -38,13 +45,71 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
-   "options": "Available\nIssued",
+   "options": "Available\nIssued\nUnavailable",
    "read_only": 1
+  },
+  {
+   "fieldname": "reserved_for",
+   "fieldtype": "Link",
+   "label": "Reserved For",
+   "options": "Library Member",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reservation_expiry",
+   "fieldtype": "Date",
+   "label": "Reservation Expiry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_copies",
+   "fieldtype": "Int",
+   "label": "Total Copies",
+   "default": "1",
+   "non_negative": 1,
+   "set_only_once": 1,
+   "description": "Opening stock. Later changes go through a Library Stock Entry"
+  },
+  {
+   "fieldname": "damaged_copies",
+   "fieldtype": "Int",
+   "label": "Damaged Copies",
+   "default": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "lost_copies",
+   "fieldtype": "Int",
+   "label": "Lost Copies",
+   "default": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "average_rating",
+   "fieldtype": "Float",
+   "label": "Average Rating",
+   "precision": "1",
+   "default": "0",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Out of 5 stars"
+  },
+  {
+   "fieldname": "review_count",
+   "fieldtype": "Int",
+   "label": "Review Count",
+   "default": "0",
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-22 13:00:00.000000",
+ "modified": "2026-12-24 01:38:57.000000",
  "modified_by": "Administrator",
  "module": "library_management",
  "name": "Book",
@@ -61,7 +126,8 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
-   "write": 1
+   "write": 1,
+   "import": 1
   },
   {
    "read": 1,
@@ -80,5 +146,6 @@
  "sort_order": "DESC",
  "states": [],
  "title_field": "title",
- "search_fields": "title,author,isbn"
+ "search_fields": "title,author,isbn",
+ "allow_import": 1
 }

@@ -1,0 +1,123 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="py-4">
+	<div class="text-right mb-3">
+		<a href="/my-library" class="btn btn-default btn-sm">{{ _("My Library") }}</a>
+	</div>
+
+	{% for n in notices %}
+	<div class="alert alert-{{ 'warning' if n.is_pinned else 'info' }} library-notice">
+		<span class="badge badge-secondary">{{ _(n.notice_type) }}</span>
+		<strong>{{ n.title | e }}</strong>
+		<small class="text-muted">{{ frappe.format_date(n.publish_from) }}</small>
+		<div style="white-space: pre-line">{{ n.message | e }}</div>
+	</div>
+	{% endfor %}
+
+	<form method="get" action="/books" class="mb-4">
+		<div class="input-group">
+			<input type="text" name="q" class="form-control" value="{{ search_query | e }}"
+				placeholder="{{ _('Search by title, author, or ISBN...') }}">
+			<div class="input-group-append">
+				<button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
+			</div>
+		</div>
+	</form>
+
+	{% if books %}
+	<div class="table-responsive mb-2">
+		<table class="table table-bordered table-hover">
+			<thead class="thead-light">
+				<tr>
+					<th>{{ _("Book ID") }}</th>
+					<th>{{ _("Title") }}</th>
+					<th>{{ _("Author") }}</th>
+					<th>{{ _("ISBN") }}</th>
+					<th>{{ _("Status") }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for b in books %}
+				<tr>
+					<td>{{ b.name | e }}</td>
+					<td><strong>{{ (b.title or b.name) | e }}</strong></td>
+					<td>{{ (b.author or "-") | e }}</td>
+					<td>{{ (b.isbn or "-") | e }}</td>
+					<td><span class="badge badge-{{ b.badge }}">{{ b.label }}</span></td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% if truncated %}
+		<p class="text-muted">{{ _("Showing the first {0} books. Search to narrow the list.").format(books | length) }}</p>
+	{% endif %}
+	{% else %}
+		<p class="text-muted">{{ _("No books found matching your search.") }}</p>
+	{% endif %}
+
+	<div class="card mt-5">
+		<div class="card-body">
+			<h4 class="card-title mb-3">{{ _("Request a New Book") }}</h4>
+			{% if is_guest %}
+				<p class="mb-0"><a href="/login?redirect-to=/books">{{ _("Log in to request a book.") }}</a></p>
+			{% elif not member %}
+				<p class="text-danger mb-0">{{ _("Your login is not linked to a Library Member. Please contact the librarian.") }}</p>
+			{% else %}
+				<form id="book-request-form">
+					<div class="form-row">
+						<div class="form-group col-md-5">
+							<label for="req-title">{{ _("Book Title") }} *</label>
+							<input type="text" id="req-title" name="book_title" class="form-control" maxlength="140" required>
+						</div>
+						<div class="form-group col-md-4">
+							<label for="req-author">{{ _("Author") }}</label>
+							<input type="text" id="req-author" name="author" class="form-control" maxlength="140">
+						</div>
+						<div class="form-group col-md-3">
+							<label for="req-isbn">{{ _("ISBN") }}</label>
+							<input type="text" id="req-isbn" name="isbn" class="form-control" maxlength="140">
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="req-remarks">{{ _("Remarks (optional)") }}</label>
+						<textarea id="req-remarks" name="remarks" class="form-control" rows="2"></textarea>
+					</div>
+					<button type="submit" class="btn btn-success">{{ _("Submit Request") }}</button>
+					<div id="req-msg" class="alert alert-success mt-3 d-none"></div>
+				</form>
+			{% endif %}
+		</div>
+	</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const form = document.getElementById("book-request-form");
+	if (!form) return;
+
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const message = document.getElementById("req-msg");
+		message.classList.add("d-none");
+
+		// server errors are shown by frappe.call itself; the button stays disabled while it runs
+		frappe.call({
+			method: "library_management.api.submit_book_request",
+			type: "POST",
+			btn: form.querySelector("button"),
+			args: Object.fromEntries(new FormData(form)),
+			callback(r) {
+				if (!r.message) return;
+				message.textContent = r.message.message;
+				message.classList.remove("d-none");
+				form.reset();
+			},
+		});
+	});
+});
+</script>
+{% endblock %}

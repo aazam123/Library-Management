@@ -5,9 +5,19 @@ from frappe.utils import date_diff, flt, getdate
 
 from library_management.constants import BookStatus, DocTypes, Tables, TxType
 from library_management.fines import refresh_fine_status, refresh_member_outstanding
+from library_management.holds import (
+	check_hold,
+	fulfil_hold,
+	refresh_hold,
+	reopen_hold,
+	suspend_hold,
+)
 
 
 class LibraryTransaction(Document):
+	def onload(self):
+		self.set_onload("keep_on_cancel_all", [DocTypes.RESERVATION])
+
 	def validate(self):
 		if self.type not in (TxType.ISSUE, TxType.RETURN):
 			frappe.throw(_("Transaction Type must be either Issue or Return."))
@@ -25,15 +35,29 @@ class LibraryTransaction(Document):
 
 	def on_submit(self):
 		self.set_book_status(BookStatus.ISSUED if self.type == TxType.ISSUE else BookStatus.AVAILABLE)
-		if self.type == TxType.RETURN:
+		if self.type == TxType.ISSUE:
+			fulfil_hold(self.book, self.member, self.name)
+		else:
 			# Not Applicable when there is no fine, otherwise Unpaid until a Library Fine Payment settles it
 			self.fine_status = refresh_fine_status(self.name)
+		refresh_hold(self.book)
+
+	def before_cancel(self):
+		# Cancelling a Return puts the copy back on loan, impossible once it was written off as damaged or lost
+		if self.type == TxType.RETURN and self.get_book_status() == BookStatus.UNAVAILABLE:
+			frappe.throw(_("Book {0} has no usable copy left. Cancel its Library Stock Entry first.").format(self.book))
 
 	def on_cancel(self):
+		# A reservation this Issue fulfilled is reopened below, so that link must not block the cancel
+		self.ignore_linked_doctypes = (DocTypes.RESERVATION,)
 		# Reverse the book status so cancelling never leaves stale data
 		self.set_book_status(BookStatus.AVAILABLE if self.type == TxType.ISSUE else BookStatus.ISSUED)
-		if self.type == TxType.RETURN:
+		if self.type == TxType.ISSUE:
+			reopen_hold(self.name)
+		else:
+			suspend_hold(self.book)
 			refresh_member_outstanding(self.member)
+		refresh_hold(self.book)
 
 	def validate_by_type(self):
 		if self.type == TxType.ISSUE:
@@ -51,6 +75,8 @@ class LibraryTransaction(Document):
 					self.book, book_status or "unavailable"
 				)
 			)
+
+		check_hold(self.book, self.member)
 
 		max_books = frappe.db.get_single_value(DocTypes.SETTINGS, "max_books_allowed")
 		if max_books and self.issued_count() >= max_books:

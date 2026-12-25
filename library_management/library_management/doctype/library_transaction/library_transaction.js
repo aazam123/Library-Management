@@ -15,6 +15,11 @@ frappe.ui.form.on("Library Transaction", {
 		});
 	},
 
+	onload(frm) {
+		// Cancelling an Issue reopens the reservation it fulfilled, so "Cancel All" must not cancel it
+		frm.ignore_doctypes_on_cancel_all = frm.doc.__onload?.keep_on_cancel_all || [];
+	},
+
 	type(frm) {
 		// Clear the old selection so a book of the wrong status is not left behind
 		frm.set_value("book", null);

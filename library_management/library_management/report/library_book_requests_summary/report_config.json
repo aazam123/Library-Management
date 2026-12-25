@@ -1,0 +1,14 @@
+{
+ "status_colors": {
+  "Pending": "orange",
+  "Approved": "blue",
+  "Ordered": "purple",
+  "Received": "green",
+  "Rejected": "red"
+ },
+ "budget_indicator": "green",
+ "chart": {
+  "type": "bar",
+  "height": 240
+ }
+}

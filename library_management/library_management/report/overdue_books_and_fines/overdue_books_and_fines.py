@@ -6,6 +6,7 @@ from frappe import _
 from frappe.utils import date_diff, flt, formatdate, getdate, nowdate
 
 from library_management.constants import DocTypes, FineStatus, ReportMode, ReportRow, Tables, TxType
+from library_management.loans import get_open_issues
 
 
 def execute(filters=None):
@@ -57,39 +58,8 @@ def get_overdue_rows(filters, as_on_date):
 		return []
 	fine_per_day = flt(frappe.db.get_single_value(DocTypes.SETTINGS, "fine_per_day"))
 
-	member_condition = "AND t.member = %(member)s" if filters.get("member") else ""
-
-	# An Issue is still open on as_on_date if no later submitted Return exists for the same book.
-	# "Later" is decided by date, then creation, so a same-day Issue -> Return -> Issue sequence resolves correctly.
-	open_issues = frappe.db.sql(
-		f"""
-		SELECT t.name AS transaction, t.book, t.member, t.date AS tx_date
-		FROM {Tables.TRANSACTION} t
-		WHERE t.docstatus = 1
-			AND t.type = %(issue_type)s
-			AND t.date <= %(as_on_date)s
-			{member_condition}
-			AND NOT EXISTS (
-				SELECT 1 FROM {Tables.TRANSACTION} r
-				WHERE r.docstatus = 1
-					AND r.type = %(return_type)s
-					AND r.book = t.book
-					AND r.date <= %(as_on_date)s
-					AND (r.date > t.date OR (r.date = t.date AND r.creation > t.creation))
-			)
-		ORDER BY t.date ASC, t.creation ASC
-		""",
-		{
-			"as_on_date": as_on_date,
-			"member": filters.get("member"),
-			"issue_type": TxType.ISSUE,
-			"return_type": TxType.RETURN,
-		},
-		as_dict=True,
-	)
-
 	rows = []
-	for tx in open_issues:
+	for tx in get_open_issues(as_on_date, filters.get("member")):
 		overdue_days = date_diff(as_on_date, getdate(tx.tx_date)) - loan_period
 		if overdue_days > 0:
 			rows.append(

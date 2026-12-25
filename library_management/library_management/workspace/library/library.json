@@ -1,61 +1,4 @@
 {
- "doctype": "Workspace",
- "label": "Library",
- "title": "Library",
- "public": 1,
- "is_hidden": 0,
- "icon": "dashboard-list",
- "indicator_color": "blue",
- "content": "[{\"id\": \"h_ov\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Overview</b></span>\", \"col\": 12}}, {\"id\": \"nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Books\", \"col\": 3}}, {\"id\": \"nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Available Books\", \"col\": 3}}, {\"id\": \"nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Issued Books\", \"col\": 3}}, {\"id\": \"nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Books\", \"col\": 3}}, {\"id\": \"nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Members\", \"col\": 3}}, {\"id\": \"nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Memberships\", \"col\": 3}}, {\"id\": \"nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fines Collected\", \"col\": 3}}, {\"id\": \"nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fines Pending\", \"col\": 3}}, {\"id\": \"sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"h_an\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Analytics</b></span>\", \"col\": 12}}, {\"id\": \"ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Books by Status\", \"col\": 4}}, {\"id\": \"ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Transactions by Type\", \"col\": 4}}, {\"id\": \"ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fines by Status\", \"col\": 4}}, {\"id\": \"ch3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Transactions per Month\", \"col\": 6}}, {\"id\": \"ch4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fines per Month\", \"col\": 6}}, {\"id\": \"sp2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"h_sc\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Dashboard\", \"col\": 3}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Book\", \"col\": 3}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Member\", \"col\": 3}}, {\"id\": \"sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Membership\", \"col\": 3}}, {\"id\": \"sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Transaction\", \"col\": 3}}, {\"id\": \"sc5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Fine Payment\", \"col\": 3}}, {\"id\": \"sc6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Overdue Books and Fines\", \"col\": 3}}, {\"id\": \"sc7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Settings\", \"col\": 3}}]",
- "sequence_id": 1,
- "hide_custom": 0,
- "for_user": "",
- "parent_page": "",
- "roles": [
-  {
-   "role": "System Manager"
-  },
-  {
-   "role": "Librarian"
-  }
- ],
- "links": [],
- "quick_lists": [],
- "custom_blocks": [],
- "number_cards": [
-  {
-   "number_card_name": "Total Books",
-   "label": "Total Books"
-  },
-  {
-   "number_card_name": "Available Books",
-   "label": "Available Books"
-  },
-  {
-   "number_card_name": "Issued Books",
-   "label": "Issued Books"
-  },
-  {
-   "number_card_name": "Overdue Books",
-   "label": "Overdue Books"
-  },
-  {
-   "number_card_name": "Total Members",
-   "label": "Total Members"
-  },
-  {
-   "number_card_name": "Active Memberships",
-   "label": "Active Memberships"
-  },
-  {
-   "number_card_name": "Fines Collected",
-   "label": "Fines Collected"
-  },
-  {
-   "number_card_name": "Fines Pending",
-   "label": "Fines Pending"
-  }
- ],
  "charts": [
   {
    "chart_name": "Books by Status",
@@ -70,76 +13,168 @@
    "label": "Fines by Status"
   },
   {
-   "chart_name": "Fines per Month",
-   "label": "Fines per Month"
-  },
-  {
    "chart_name": "Transactions per Month",
    "label": "Transactions per Month"
+  },
+  {
+   "chart_name": "Fines per Month",
+   "label": "Fines per Month"
   }
  ],
+ "content": "[{\"id\":\"tab_b1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h3\\\"><b>Dashboard</b></span>\",\"col\":12}},{\"id\":\"h_ov\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Overview</b></span>\",\"col\":12}},{\"id\":\"nc0\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Books\",\"col\":3}},{\"id\":\"nc1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Available Books\",\"col\":3}},{\"id\":\"nc2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Issued Books\",\"col\":3}},{\"id\":\"nc3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Overdue Books\",\"col\":3}},{\"id\":\"nc4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Members\",\"col\":3}},{\"id\":\"nc5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Memberships\",\"col\":3}},{\"id\":\"nc6\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Fines Collected\",\"col\":3}},{\"id\":\"nc7\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Fines Pending\",\"col\":3}},{\"id\":\"sp1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"h_an\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Analytics</b></span>\",\"col\":12}},{\"id\":\"ch0\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Books by Status\",\"col\":4}},{\"id\":\"ch1\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Transactions by Type\",\"col\":4}},{\"id\":\"ch2\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Fines by Status\",\"col\":4}},{\"id\":\"ch3\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Transactions per Month\",\"col\":6}},{\"id\":\"ch4\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Fines per Month\",\"col\":6}},{\"id\":\"sp2\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"h_sc\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Quick Access</b></span>\",\"col\":12}},{\"id\":\"sc0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Dashboard\",\"col\":3}},{\"id\":\"sc1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Book\",\"col\":3}},{\"id\":\"sc2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Member\",\"col\":3}},{\"id\":\"sc3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Membership\",\"col\":3}},{\"id\":\"sc4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Transaction\",\"col\":3}},{\"id\":\"sc5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Fine Payment\",\"col\":3}},{\"id\":\"sc_res\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Reservation\",\"col\":3}},{\"id\":\"sc6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Overdue Books and Fines\",\"col\":3}},{\"id\":\"sc7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Settings\",\"col\":3}},{\"id\":\"stk1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Stock Entry\",\"col\":3}},{\"id\":\"rev_sc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Book Review\",\"col\":3}},{\"id\":\"notice_sc\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Notice\",\"col\":3}},{\"id\":\"tab_b2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Library Book Request\",\"col\":3}}]",
+ "creation": "2026-12-24 11:53:42.158595",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "dashboard-list",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Library",
+ "links": [],
+ "modified": "2026-12-25 15:58:15.699185",
+ "modified_by": "Administrator",
+ "module": "library_management",
+ "name": "Library",
+ "number_cards": [
+  {
+   "label": "Total Books",
+   "number_card_name": "Total Books"
+  },
+  {
+   "label": "Available Books",
+   "number_card_name": "Available Books"
+  },
+  {
+   "label": "Issued Books",
+   "number_card_name": "Issued Books"
+  },
+  {
+   "label": "Overdue Books",
+   "number_card_name": "Overdue Books"
+  },
+  {
+   "label": "Total Members",
+   "number_card_name": "Total Members"
+  },
+  {
+   "label": "Active Memberships",
+   "number_card_name": "Active Memberships"
+  },
+  {
+   "label": "Fines Collected",
+   "number_card_name": "Fines Collected"
+  },
+  {
+   "label": "Fines Pending",
+   "number_card_name": "Fines Pending"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ],
+ "sequence_id": 1.0,
  "shortcuts": [
   {
-   "type": "Dashboard",
-   "link_to": "Library Dashboard",
+   "color": "Blue",
    "label": "Library Dashboard",
-   "color": "Blue"
+   "link_to": "Library Dashboard",
+   "type": "Dashboard"
   },
   {
-   "type": "DocType",
-   "link_to": "Book",
+   "color": "Blue",
+   "doc_view": "List",
    "label": "Book",
-   "color": "Blue",
-   "doc_view": "List"
+   "link_to": "Book",
+   "type": "DocType"
   },
   {
-   "type": "DocType",
-   "link_to": "Library Member",
+   "color": "Blue",
+   "doc_view": "List",
    "label": "Library Member",
-   "color": "Blue",
-   "doc_view": "List"
+   "link_to": "Library Member",
+   "type": "DocType"
   },
   {
-   "type": "DocType",
-   "link_to": "Library Membership",
+   "color": "Blue",
+   "doc_view": "List",
    "label": "Library Membership",
-   "color": "Blue",
-   "doc_view": "List"
+   "link_to": "Library Membership",
+   "type": "DocType"
   },
   {
-   "type": "DocType",
-   "link_to": "Library Transaction",
-   "label": "Library Transaction",
    "color": "Green",
-   "doc_view": "List"
+   "doc_view": "List",
+   "label": "Library Transaction",
+   "link_to": "Library Transaction",
+   "type": "DocType"
   },
   {
-   "type": "DocType",
-   "link_to": "Library Fine Payment",
-   "label": "Library Fine Payment",
    "color": "Orange",
-   "doc_view": "List"
+   "doc_view": "List",
+   "label": "Library Fine Payment",
+   "link_to": "Library Fine Payment",
+   "type": "DocType"
   },
   {
-   "type": "Report",
-   "link_to": "Overdue Books and Fines",
-   "label": "Overdue Books and Fines",
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Library Reservation",
+   "link_to": "Library Reservation",
+   "type": "DocType"
+  },
+  {
    "color": "Red",
-   "report_ref_doctype": "Library Transaction"
+   "label": "Overdue Books and Fines",
+   "link_to": "Overdue Books and Fines",
+   "report_ref_doctype": "Library Transaction",
+   "type": "Report"
   },
   {
-   "type": "DocType",
-   "link_to": "Library Settings",
+   "color": "Grey",
    "label": "Library Settings",
-   "color": "Grey"
+   "link_to": "Library Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Library Stock Entry",
+   "link_to": "Library Stock Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Library Book Review",
+   "link_to": "Library Book Review",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Library Notice",
+   "link_to": "Library Notice",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Library Book Request",
+   "link_to": "Library Book Request",
+   "type": "DocType"
   }
  ],
- "creation": "2026-12-22 12:00:00.000000",
- "modified": "2026-12-25 10:00:00.000000",
- "modified_by": "Administrator",
- "owner": "Administrator",
- "docstatus": 0,
- "idx": 0,
- "module": "library_management",
- "name": "Library"
+ "title": "Library"
 }

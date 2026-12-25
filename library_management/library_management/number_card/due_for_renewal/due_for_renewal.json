@@ -1,0 +1,23 @@
+{
+ "doctype": "Number Card",
+ "name": "Due for Renewal",
+ "label": "Due for Renewal",
+ "type": "Custom",
+ "document_type": "Library Membership",
+ "function": "Count",
+ "color": "#FF5858",
+ "show_percentage_stats": 0,
+ "show_full_number": 0,
+ "filters_json": "[]",
+ "dynamic_filters_json": "[]",
+ "is_public": 1,
+ "is_standard": 1,
+ "creation": "2026-12-25 15:49:18.274239",
+ "modified": "2026-12-25 15:49:18.274239",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "method": "library_management.library_management.card_methods.get_memberships_due_for_renewal"
+}

@@ -1,3 +1,6 @@
+# Imported as a module: Frappe would read a directly imported string as a hook of its own
+from library_management import constants
+
 app_name = "library_management"
 app_title = "library_management"
 app_publisher = "AM"
@@ -25,8 +28,8 @@ add_to_apps_screen = [
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/library_management/css/library_management.css"
-# app_include_js = "/assets/library_management/js/library_management.js"
+app_include_css = "library_management.bundle.css"
+app_include_js = "library_management.bundle.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/library_management/css/library_management.css"
@@ -82,7 +85,13 @@ add_to_apps_screen = [
 # Installation
 # ------------
 
-before_migrate = "library_management.setup.ensure_roles"
+# Written to library_management/fixtures/ by `bench export-fixtures` and imported on every migrate.
+# Standard documents (print format, report, workspace, ...) are already tracked in their module folders.
+fixtures = [
+	{"dt": "Custom Field", "filters": [["module", "=", constants.MODULE]]},
+	{"dt": "Role", "filters": [["name", "=", constants.LIBRARIAN_ROLE]]},
+]
+
 after_migrate = [
 	"library_management.setup.ensure_settings_defaults",
 	"library_management.setup.verify_constants",
@@ -176,7 +185,9 @@ after_install = [
 
 scheduler_events = {
 	"daily": [
-		"library_management.tasks.send_overdue_reminders"
+		"library_management.tasks.expire_reservations",
+		"library_management.tasks.send_overdue_reminders",
+		"library_management.tasks.send_due_notices",
 	],
 }
 

@@ -1,0 +1,32 @@
+{
+ "doctype": "Dashboard Chart",
+ "name": "Book Requests per Month",
+ "chart_name": "Book Requests per Month",
+ "module": "library_management",
+ "document_type": "Library Book Request",
+ "is_public": 1,
+ "is_standard": 1,
+ "dynamic_filters_json": "[]",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ],
+ "chart_type": "Count",
+ "based_on": "request_date",
+ "timeseries": 1,
+ "timespan": "Last Year",
+ "time_interval": "Monthly",
+ "type": "Bar",
+ "color": "#5E64FF",
+ "filters_json": "[]",
+ "creation": "2026-12-25 12:29:02.309362",
+ "modified": "2026-12-25 12:29:02.309362",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0
+}

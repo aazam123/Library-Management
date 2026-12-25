@@ -1,5 +1,5 @@
-<p>{{ _("Hi {0},").format(full_name) }}</p>
-<p>{{ intro }}</p>
+<p>{{ _("Hi {0},").format(full_name|e) }}</p>
+<p>{{ intro|e }}</p>
 <table style="border-collapse:collapse;margin:12px 0;">
 	<thead>
 		<tr>
@@ -11,7 +11,7 @@
 	<tbody>
 		{% for row in rows %}
 		<tr>
-			<td style="padding:6px 10px;border:1px solid #ddd;">{{ row.title }}</td>
+			<td style="padding:6px 10px;border:1px solid #ddd;">{{ row.title|e }}</td>
 			<td style="padding:6px 10px;border:1px solid #ddd;">{{ row.issue_date }}</td>
 			<td style="padding:6px 10px;border:1px solid #ddd;">{{ _("{0} days").format(row.overdue_days) }}</td>
 			<td style="padding:6px 10px;border:1px solid #ddd;">{{ row.fine }}</td>
@@ -20,4 +20,4 @@
 	</tbody>
 </table>
 <p><b>{{ _("Total Estimated Fine:") }}</b> {{ total_fine }}</p>
-<p>{{ _("Thank you,") }}<br>{{ library_name }}</p>
+<p>{{ _("Thank you,") }}<br>{{ library_name|e }}</p>

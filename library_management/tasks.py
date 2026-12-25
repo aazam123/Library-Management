@@ -4,12 +4,42 @@ import frappe
 from frappe import _
 from frappe.utils import flt, fmt_money, getdate, nowdate
 
-from library_management.constants import DocTypes
+from library_management.constants import DocTypes, ReservationStatus
+from library_management.holds import refresh_hold
+from library_management.library_management.doctype.library_notice.library_notice import queue_notice_email
 from library_management.library_management.report.overdue_books_and_fines.overdue_books_and_fines import (
 	get_overdue_rows,
 )
 
 EMAIL_TEMPLATE = "overdue_reminder"
+
+
+def expire_reservations():
+	"""Release pickup windows that have lapsed and pass each book to the next member in its queue."""
+	books = frappe.get_all(
+		DocTypes.RESERVATION,
+		filters={"docstatus": 1, "status": ReservationStatus.RESERVED},
+		pluck="book",
+		distinct=True,
+	)
+	for book in books:
+		refresh_hold(book)
+
+
+def send_due_notices():
+	"""Email notices whose publish date has arrived; also retries ones that could not be sent earlier."""
+	today = nowdate()
+	for notice in frappe.get_all(
+		DocTypes.NOTICE,
+		filters={
+			"send_email": 1,
+			"emailed_on": ("is", "not set"),
+			"publish_from": ("<=", today),
+			"publish_to": (">=", today),
+		},
+		pluck="name",
+	):
+		queue_notice_email(notice)
 
 
 def send_overdue_reminders():

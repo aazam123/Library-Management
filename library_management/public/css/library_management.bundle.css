@@ -1,0 +1,165 @@
+/* The H3 heading that names a workspace tab is already shown in the tab bar; it reappears in edit mode */
+.workspace-tabs ~ .editor-js-container .codex-editor__redactor > .ce-block:first-child:has(.ce-header .h3) {
+	display: none;
+}
+
+/* Colours of this app's workspaces. --accent and --accent-strong are set per page (and per tab) by
+   library_management.bundle.js. Tints are mixed with the theme's own colours, so dark mode works too. */
+
+/* Tabs */
+.library-workspace .workspace-tabs .form-tabs {
+	gap: 8px;
+	padding: 8px 0;
+}
+.library-workspace .workspace-tabs .form-tabs .nav-item .nav-link {
+	margin: 0;
+	padding: 6px 14px;
+	border-radius: 999px;
+	font-weight: 500;
+	color: color-mix(in srgb, var(--accent-strong) 65%, var(--text-color));
+	background-color: color-mix(in srgb, var(--accent) 14%, var(--card-bg));
+}
+.library-workspace .workspace-tabs .form-tabs .nav-item .nav-link:hover,
+.library-workspace .workspace-tabs .form-tabs .nav-item .nav-link:focus-visible {
+	background-color: color-mix(in srgb, var(--accent) 28%, var(--card-bg));
+}
+.library-workspace .workspace-tabs .form-tabs .nav-item .nav-link.active {
+	border-bottom: 0;
+	color: #fff;
+	background-color: var(--accent-strong);
+}
+
+/* Section headings */
+.library-workspace .ce-header .h4 {
+	display: inline-block;
+	padding-left: 10px;
+	border-left: 4px solid var(--accent);
+	border-radius: 2px;
+}
+
+/* Number cards: Frappe puts the card's colour on .number, so its pseudo-elements can paint the card */
+.library-workspace .widget.number-widget-box {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+}
+.library-workspace .number-widget-box .number {
+	-webkit-text-fill-color: color-mix(in srgb, currentColor 75%, var(--text-color));
+}
+.library-workspace .number-widget-box .number::before,
+.library-workspace .number-widget-box .number::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-color: currentColor;
+}
+.library-workspace .number-widget-box .number::before {
+	opacity: 0.14;
+}
+.library-workspace .number-widget-box .number::after {
+	right: auto;
+	width: 5px;
+}
+
+/* Charts, lists and link cards */
+.library-workspace .widget.dashboard-widget-box,
+.library-workspace .widget.quick-list-widget-box,
+.library-workspace .widget.links-widget-box {
+	border: 1px solid var(--border-color);
+	border-top: 3px solid var(--accent);
+}
+
+/* Shortcuts take turns through a few colours */
+.library-workspace .ce-block {
+	--shortcut: var(--blue-500);
+}
+.library-workspace .ce-block:nth-child(5n + 1) {
+	--shortcut: var(--green-600);
+}
+.library-workspace .ce-block:nth-child(5n + 2) {
+	--shortcut: var(--orange-500);
+}
+.library-workspace .ce-block:nth-child(5n + 3) {
+	--shortcut: var(--purple-500);
+}
+.library-workspace .ce-block:nth-child(5n + 4) {
+	--shortcut: var(--pink-500);
+}
+.library-workspace .widget.shortcut-widget-box {
+	padding: 10px 12px;
+	border-left: 4px solid var(--shortcut);
+	background-color: color-mix(in srgb, var(--shortcut) 10%, var(--card-bg));
+}
+.library-workspace .widget.shortcut-widget-box:hover {
+	background-color: color-mix(in srgb, var(--shortcut) 20%, var(--card-bg));
+}
+
+/* Quick Access of the renewals page: roomy cards with an icon badge. A shortcut that is not named below
+   still gets the card, with the default arrow icon */
+.library-workspace[data-workspace="Library Membership Renewals"] .widget.shortcut-widget-box {
+	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+	position: relative;
+	overflow: hidden;
+	justify-content: center;
+	align-items: stretch;
+	min-height: 92px;
+	padding: 20px;
+	border: 1px solid color-mix(in srgb, var(--shortcut) 30%, var(--card-bg));
+	border-radius: 14px;
+	background: linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--shortcut) 22%, var(--card-bg)),
+		color-mix(in srgb, var(--shortcut) 6%, var(--card-bg))
+	);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.library-workspace[data-workspace="Library Membership Renewals"] .widget.shortcut-widget-box:hover,
+.library-workspace[data-workspace="Library Membership Renewals"] .widget.shortcut-widget-box:focus-visible {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 20px color-mix(in srgb, var(--shortcut) 30%, transparent);
+}
+/* Soft circle in the corner */
+.library-workspace[data-workspace="Library Membership Renewals"] .widget.shortcut-widget-box::after {
+	content: "";
+	position: absolute;
+	right: -28px;
+	bottom: -44px;
+	width: 110px;
+	height: 110px;
+	border-radius: 50%;
+	background-color: var(--shortcut);
+	opacity: 0.1;
+	pointer-events: none;
+}
+.library-workspace[data-workspace="Library Membership Renewals"] .shortcut-widget-box .widget-head {
+	gap: 14px;
+}
+.library-workspace[data-workspace="Library Membership Renewals"] .shortcut-widget-box .widget-head::before {
+	content: "";
+	flex: none;
+	width: 46px;
+	height: 46px;
+	border-radius: 12px;
+	background: var(--shortcut) var(--shortcut-icon) center / 24px no-repeat;
+}
+.library-workspace[data-workspace="Library Membership Renewals"] .shortcut-widget-box .widget-label {
+	flex: 1;
+}
+.library-workspace[data-workspace="Library Membership Renewals"] .shortcut-widget-box .widget-title {
+	font-size: var(--text-lg);
+	font-weight: 600;
+}
+.library-workspace[data-workspace="Library Membership Renewals"] .widget[aria-label="Renew Membership"] {
+	--shortcut: var(--green-600);
+	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14.5-3.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 3.5L20 15M20 20v-5h-5'/%3E%3C/svg%3E");
+}
+.library-workspace[data-workspace="Library Membership Renewals"] .widget[aria-label="Drafts to Submit"] {
+	--shortcut: var(--orange-500);
+	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16zM13 7l4 4M13 20h7'/%3E%3C/svg%3E");
+}
+.library-workspace[data-workspace="Library Membership Renewals"] .widget[aria-label="All Renewals"] {
+	--shortcut: var(--blue-500);
+	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'/%3E%3C/svg%3E");
+}

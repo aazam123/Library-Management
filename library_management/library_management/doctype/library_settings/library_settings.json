@@ -15,7 +15,25 @@
   "receipt_section",
   "send_fine_receipts",
   "receipt_subject",
-  "receipt_message"
+  "receipt_message",
+  "hold_section",
+  "hold_days",
+  "send_hold_notifications",
+  "hold_subject",
+  "hold_message",
+  "request_section",
+  "send_request_notifications",
+  "request_subject",
+  "request_message",
+  "renewal_section",
+  "send_renewal_notifications",
+  "renewal_subject",
+  "renewal_message",
+  "renewal_due_days",
+  "portal_section",
+  "portal_page_size",
+  "portal_requests_per_hour",
+  "portal_notice_limit"
  ],
  "fields": [
   {
@@ -92,12 +110,124 @@
    "fieldname": "receipt_message",
    "fieldtype": "Small Text",
    "label": "Receipt Message"
+  },
+  {
+   "fieldname": "hold_section",
+   "fieldtype": "Section Break",
+   "label": "Book Reservations"
+  },
+  {
+   "fieldname": "hold_days",
+   "fieldtype": "Int",
+   "label": "Hold Days",
+   "default": "3",
+   "non_negative": 1,
+   "description": "Days a member has to collect a reserved book once it is on the shelf"
+  },
+  {
+   "fieldname": "send_hold_notifications",
+   "fieldtype": "Check",
+   "label": "Send Hold Notifications",
+   "default": "1"
+  },
+  {
+   "fieldname": "hold_subject",
+   "fieldtype": "Data",
+   "label": "Hold Subject",
+   "default": "Your reserved book is ready"
+  },
+  {
+   "fieldname": "hold_message",
+   "fieldtype": "Small Text",
+   "label": "Hold Message",
+   "default": "The book you reserved is now available."
+  },
+  {
+   "fieldname": "request_section",
+   "fieldtype": "Section Break",
+   "label": "Book Requests"
+  },
+  {
+   "fieldname": "send_request_notifications",
+   "fieldtype": "Check",
+   "label": "Send Book Arrival Notifications",
+   "default": "1"
+  },
+  {
+   "fieldname": "request_subject",
+   "fieldtype": "Data",
+   "label": "Arrival Subject",
+   "default": "Your requested book has arrived"
+  },
+  {
+   "fieldname": "request_message",
+   "fieldtype": "Small Text",
+   "label": "Arrival Message",
+   "default": "The book you requested is now in our catalog. You can visit the library to borrow it."
+  },
+  {
+   "fieldname": "renewal_section",
+   "fieldtype": "Section Break",
+   "label": "Membership Renewal"
+  },
+  {
+   "fieldname": "send_renewal_notifications",
+   "fieldtype": "Check",
+   "label": "Send Renewal Notifications",
+   "default": "1"
+  },
+  {
+   "fieldname": "renewal_subject",
+   "fieldtype": "Data",
+   "label": "Renewal Subject",
+   "default": "Library Membership Renewed",
+   "description": "The membership number is added after this"
+  },
+  {
+   "fieldname": "renewal_message",
+   "fieldtype": "Small Text",
+   "label": "Renewal Message",
+   "default": "Your library membership has been renewed."
+  },
+  {
+   "fieldname": "renewal_due_days",
+   "fieldtype": "Int",
+   "label": "Due for Renewal Within (Days)",
+   "default": "30",
+   "non_negative": 1,
+   "description": "Memberships ending within these days, or already ended, count as due for renewal on the dashboard"
+  },
+  {
+   "fieldname": "portal_section",
+   "fieldtype": "Section Break",
+   "label": "Member Portal"
+  },
+  {
+   "fieldname": "portal_page_size",
+   "fieldtype": "Int",
+   "label": "Books Shown per Page",
+   "default": "50",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "portal_requests_per_hour",
+   "fieldtype": "Int",
+   "label": "Book Requests Allowed per Hour",
+   "default": "5",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "portal_notice_limit",
+   "fieldtype": "Int",
+   "label": "Notices Shown on Portal",
+   "default": "5",
+   "non_negative": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-23 20:53:57.346521",
+ "modified": "2026-12-25 15:49:18.701474",
  "modified_by": "Administrator",
  "module": "library_management",
  "name": "Library Settings",

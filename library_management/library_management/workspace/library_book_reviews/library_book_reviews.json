@@ -1,0 +1,104 @@
+{
+ "doctype": "Workspace",
+ "name": "Library Book Reviews",
+ "label": "Library Book Reviews",
+ "title": "Library Book Reviews",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "review",
+ "indicator_color": "yellow",
+ "sequence_id": 4,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "creation": "2026-12-24 12:35:00.000000",
+ "modified": "2026-12-25 11:45:06.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "content": "[{\"id\": \"v1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Review Overview</b></span>\", \"col\": 12}}, {\"id\": \"vc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Reviews\", \"col\": 4}}, {\"id\": \"vc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Average Rating\", \"col\": 4}}, {\"id\": \"vc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Reviews This Month\", \"col\": 4}}, {\"id\": \"vc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Books Reviewed\", \"col\": 4}}, {\"id\": \"vc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Five Star Reviews\", \"col\": 4}}, {\"id\": \"vc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Low Ratings\", \"col\": 4}}, {\"id\": \"vg0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Reviews per Month\", \"col\": 12}}, {\"id\": \"vg1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Top Rated Books\", \"col\": 6}}, {\"id\": \"vg2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Most Reviewed Books\", \"col\": 6}}, {\"id\": \"v2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"vs0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Review\", \"col\": 4}}, {\"id\": \"vs1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"All Reviews\", \"col\": 4}}, {\"id\": \"vs2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rated Books\", \"col\": 4}}, {\"id\": \"v3\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Latest Reviews</b></span>\", \"col\": 12}}, {\"id\": \"vq\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Latest Reviews\", \"col\": 12}}]",
+ "shortcuts": [
+  {
+   "type": "DocType",
+   "link_to": "Library Book Review",
+   "label": "New Review",
+   "doc_view": "New",
+   "color": "Blue"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Book Review",
+   "label": "All Reviews",
+   "doc_view": "List",
+   "color": "Yellow",
+   "stats_filter": "[[\"Library Book Review\", \"name\", \"is\", \"set\"]]"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Book",
+   "label": "Rated Books",
+   "doc_view": "List",
+   "color": "Green",
+   "format": "{} Rated",
+   "stats_filter": "[[\"Book\", \"review_count\", \">\", 0]]"
+  }
+ ],
+ "links": [],
+ "number_cards": [
+  {
+   "number_card_name": "Total Reviews",
+   "label": "Total Reviews"
+  },
+  {
+   "number_card_name": "Average Rating",
+   "label": "Average Rating"
+  },
+  {
+   "number_card_name": "Reviews This Month",
+   "label": "Reviews This Month"
+  },
+  {
+   "number_card_name": "Books Reviewed",
+   "label": "Books Reviewed"
+  },
+  {
+   "number_card_name": "Five Star Reviews",
+   "label": "Five Star Reviews"
+  },
+  {
+   "number_card_name": "Low Ratings",
+   "label": "Low Ratings"
+  }
+ ],
+ "charts": [
+  {
+   "chart_name": "Reviews per Month",
+   "label": "Reviews per Month"
+  },
+  {
+   "chart_name": "Top Rated Books",
+   "label": "Top Rated Books"
+  },
+  {
+   "chart_name": "Most Reviewed Books",
+   "label": "Most Reviewed Books"
+  }
+ ],
+ "quick_lists": [
+  {
+   "document_type": "Library Book Review",
+   "label": "Latest Reviews",
+   "quick_list_filter": "[]"
+  }
+ ],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ]
+}
