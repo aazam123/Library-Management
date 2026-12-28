@@ -17,9 +17,12 @@ class DocTypes:
 	MEMBERSHIP = "Library Membership"
 	TRANSACTION = "Library Transaction"
 	FINE_PAYMENT = "Library Fine Payment"
+	FINE_WAIVER = "Library Fine Waiver"
 	SETTINGS = "Library Settings"
 	RESERVATION = "Library Reservation"
 	STOCK_ENTRY = "Library Stock Entry"
+	DAMAGE_CHARGE = "Library Damage Charge"
+	BOOK_TRANSFER = "Library Book Transfer"
 	BOOK_REQUEST = "Library Book Request"
 	BOOK_REVIEW = "Library Book Review"
 	NOTICE = "Library Notice"
@@ -34,6 +37,8 @@ class Tables:
 	MEMBERSHIP = f"`tab{DocTypes.MEMBERSHIP}`"
 	TRANSACTION = f"`tab{DocTypes.TRANSACTION}`"
 	FINE_PAYMENT = f"`tab{DocTypes.FINE_PAYMENT}`"
+	FINE_WAIVER = f"`tab{DocTypes.FINE_WAIVER}`"
+	DAMAGE_CHARGE = f"`tab{DocTypes.DAMAGE_CHARGE}`"
 	RESERVATION = f"`tab{DocTypes.RESERVATION}`"
 	BOOK_REVIEW = f"`tab{DocTypes.BOOK_REVIEW}`"
 
@@ -57,6 +62,12 @@ class FineStatus:
 	WAIVED = "Waived"
 
 
+class WaiverStatus:
+	DRAFT = "Draft"
+	APPROVED = "Approved"
+	CANCELLED = "Cancelled"
+
+
 class ReservationStatus:
 	RESERVED = "Reserved"
 	FULFILLED = "Fulfilled"
@@ -70,11 +81,30 @@ class RenewalStatus:
 	CANCELLED = "Cancelled"
 
 
+class TransferStatus:
+	DRAFT = "Draft"
+	TRANSFERRED = "Transferred"
+	CANCELLED = "Cancelled"
+
+
 class StockEntryType:
 	PURCHASE = "Purchase"
 	DAMAGED = "Damaged"
 	LOST = "Lost"
 	FOUND = "Found"
+
+
+class DamageType:
+	"""The Stock Entry types a member can be charged for."""
+
+	DAMAGED = StockEntryType.DAMAGED
+	LOST = StockEntryType.LOST
+
+
+class ChargeStatus:
+	DRAFT = "Draft"
+	CHARGED = "Charged"
+	CANCELLED = "Cancelled"
 
 
 class BookRequestStatus:
@@ -108,4 +138,8 @@ OPTION_SOURCES = {
 	StockEntryType: (DocTypes.STOCK_ENTRY, "entry_type"),
 	BookRequestStatus: (DocTypes.BOOK_REQUEST, "status"),
 	RenewalStatus: (DocTypes.MEMBERSHIP_RENEWAL, "status"),
+	WaiverStatus: (DocTypes.FINE_WAIVER, "status"),
+	TransferStatus: (DocTypes.BOOK_TRANSFER, "status"),
+	DamageType: (DocTypes.DAMAGE_CHARGE, "damage_type"),
+	ChargeStatus: (DocTypes.DAMAGE_CHARGE, "status"),
 }

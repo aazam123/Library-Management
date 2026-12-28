@@ -6,6 +6,7 @@ from frappe import _
 from frappe.utils import date_diff, flt, formatdate, getdate, nowdate
 
 from library_management.constants import DocTypes, FineStatus, ReportMode, ReportRow, Tables, TxType
+from library_management.fines import SETTLEMENTS
 from library_management.loans import get_open_issues
 
 
@@ -114,15 +115,15 @@ def get_unpaid_fine_rows(filters, as_on_date):
 	return frappe.db.sql(
 		f"""
 		SELECT * FROM (
-			SELECT %(row_type)s AS record_type, 'Library Transaction' AS doc_type,
+			SELECT %(row_type)s AS record_type, %(doc_type)s AS doc_type,
 				IF(IFNULL(s.settled, 0) > 0, %(partial)s, %(unpaid)s) AS status,
 				t.name AS transaction, t.book, t.member, t.date AS tx_date, NULL AS days_info,
 				t.fine_amount - IFNULL(s.settled, 0) AS fine_amount
 			FROM {Tables.TRANSACTION} t
 			LEFT JOIN (
 				SELECT library_transaction, SUM(paid_amount + waived_amount) AS settled
-				FROM {Tables.FINE_PAYMENT}
-				WHERE docstatus = 1 AND payment_date <= %(as_on_date)s
+				FROM {SETTLEMENTS} x
+				WHERE settled_on <= %(as_on_date)s
 				GROUP BY library_transaction
 			) s ON s.library_transaction = t.name
 			WHERE t.docstatus = 1 AND t.type = %(return_type)s AND t.fine_amount > 0
@@ -137,6 +138,7 @@ def get_unpaid_fine_rows(filters, as_on_date):
 			"member": filters.get("member"),
 			"return_type": TxType.RETURN,
 			"row_type": ReportRow.UNPAID_FINE,
+			"doc_type": DocTypes.TRANSACTION,
 			"partial": FineStatus.PARTIALLY_PAID,
 			"unpaid": FineStatus.UNPAID,
 		},

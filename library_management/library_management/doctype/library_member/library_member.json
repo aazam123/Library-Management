@@ -41,12 +41,13 @@
    "in_list_view": 1,
    "label": "Outstanding Fine",
    "no_copy": 1,
-   "read_only": 1
+   "read_only": 1,
+   "description": "Unsettled overdue fines plus damage charges"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-24 10:00:00.000000",
+ "modified": "2026-12-28 11:46:39.969143",
  "modified_by": "Administrator",
  "module": "library_management",
  "name": "Library Member",

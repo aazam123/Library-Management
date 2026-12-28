@@ -16,6 +16,12 @@
   "send_fine_receipts",
   "receipt_subject",
   "receipt_message",
+  "waiver_section",
+  "send_waiver_notifications",
+  "waiver_subject",
+  "waiver_message",
+  "waiver_cancelled_subject",
+  "waiver_cancelled_message",
   "hold_section",
   "hold_days",
   "send_hold_notifications",
@@ -110,6 +116,44 @@
    "fieldname": "receipt_message",
    "fieldtype": "Small Text",
    "label": "Receipt Message"
+  },
+  {
+   "fieldname": "waiver_section",
+   "fieldtype": "Section Break",
+   "label": "Fine Waiver Email"
+  },
+  {
+   "default": "1",
+   "description": "Email the member when a fine waiver is approved or cancelled",
+   "fieldname": "send_waiver_notifications",
+   "fieldtype": "Check",
+   "label": "Send Waiver Notifications"
+  },
+  {
+   "default": "Library Fine Waiver Approved",
+   "description": "The waiver number is added after this",
+   "fieldname": "waiver_subject",
+   "fieldtype": "Data",
+   "label": "Approved Subject"
+  },
+  {
+   "default": "Your library fine waiver has been approved.",
+   "fieldname": "waiver_message",
+   "fieldtype": "Small Text",
+   "label": "Approved Message"
+  },
+  {
+   "default": "Library Fine Waiver Cancelled",
+   "description": "The waiver number is added after this",
+   "fieldname": "waiver_cancelled_subject",
+   "fieldtype": "Data",
+   "label": "Cancelled Subject"
+  },
+  {
+   "default": "Your library fine waiver has been cancelled. The amount is due again.",
+   "fieldname": "waiver_cancelled_message",
+   "fieldtype": "Small Text",
+   "label": "Cancelled Message"
   },
   {
    "fieldname": "hold_section",
@@ -227,7 +271,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-25 15:49:18.701474",
+ "modified": "2026-12-28 10:58:14.609483",
  "modified_by": "Administrator",
  "module": "library_management",
  "name": "Library Settings",

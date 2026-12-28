@@ -1,10 +1,9 @@
 {
  "doctype": "Number Card",
  "label": "Fines Waived",
- "type": "Document Type",
+ "type": "Custom",
  "document_type": "Library Fine Payment",
- "function": "Sum",
- "filters_json": "[[\"Library Fine Payment\", \"docstatus\", \"=\", 1, false]]",
+ "filters_json": "[]",
  "dynamic_filters_json": "[]",
  "color": "#7575FF",
  "is_public": 1,
@@ -12,12 +11,12 @@
  "show_percentage_stats": 0,
  "show_full_number": 0,
  "creation": "2026-12-26 10:00:00.000000",
- "modified": "2026-12-24 11:14:06.207754",
+ "modified": "2026-12-28 10:52:32.661274",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
  "idx": 0,
  "module": "library_management",
  "name": "Fines Waived",
- "aggregate_function_based_on": "waived_amount"
+ "method": "library_management.library_management.card_methods.get_waived_fines"
 }

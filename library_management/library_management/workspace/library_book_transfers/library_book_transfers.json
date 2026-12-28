@@ -1,0 +1,103 @@
+{
+ "doctype": "Workspace",
+ "name": "Library Book Transfers",
+ "label": "Library Book Transfers",
+ "title": "Library Book Transfers",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "move",
+ "indicator_color": "red",
+ "sequence_id": 8,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "creation": "2026-12-28 11:38:02.272113",
+ "modified": "2026-12-28 11:38:02.272113",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "content": "[{\"id\": \"btd_ov\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Transfer Overview</b></span>\", \"col\": 12}}, {\"id\": \"btd_c0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Book Transfers\", \"col\": 4}}, {\"id\": \"btd_c1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Transfers This Month\", \"col\": 4}}, {\"id\": \"btd_c2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Draft Transfers\", \"col\": 4}}, {\"id\": \"btd_c3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cancelled Transfers\", \"col\": 4}}, {\"id\": \"btd_c4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Books With Location\", \"col\": 4}}, {\"id\": \"btd_c5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Books Without Location\", \"col\": 4}}, {\"id\": \"btd_g0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Transfers by Reason\", \"col\": 6}}, {\"id\": \"btd_g1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Books by Location\", \"col\": 6}}, {\"id\": \"btd_g2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Transfers per Month\", \"col\": 12}}, {\"id\": \"btd_qa\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"btd_s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Book Transfer\", \"col\": 4}}, {\"id\": \"btd_s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Drafts to Submit\", \"col\": 4}}, {\"id\": \"btd_s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"All Book Transfers\", \"col\": 4}}, {\"id\": \"btd_ql\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Recent Transfers\", \"col\": 12}}]",
+ "shortcuts": [
+  {
+   "type": "DocType",
+   "link_to": "Library Book Transfer",
+   "label": "New Book Transfer",
+   "doc_view": "New",
+   "color": "Green"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Book Transfer",
+   "label": "Drafts to Submit",
+   "doc_view": "List",
+   "color": "Orange",
+   "stats_filter": "[[\"Library Book Transfer\", \"status\", \"=\", \"Draft\"]]"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Book Transfer",
+   "label": "All Book Transfers",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Book Transfer\", \"name\", \"is\", \"set\"]]"
+  }
+ ],
+ "links": [],
+ "number_cards": [
+  {
+   "number_card_name": "Total Book Transfers",
+   "label": "Total Book Transfers"
+  },
+  {
+   "number_card_name": "Transfers This Month",
+   "label": "Transfers This Month"
+  },
+  {
+   "number_card_name": "Draft Transfers",
+   "label": "Draft Transfers"
+  },
+  {
+   "number_card_name": "Cancelled Transfers",
+   "label": "Cancelled Transfers"
+  },
+  {
+   "number_card_name": "Books With Location",
+   "label": "Books With Location"
+  },
+  {
+   "number_card_name": "Books Without Location",
+   "label": "Books Without Location"
+  }
+ ],
+ "charts": [
+  {
+   "chart_name": "Transfers by Reason",
+   "label": "Transfers by Reason"
+  },
+  {
+   "chart_name": "Books by Location",
+   "label": "Books by Location"
+  },
+  {
+   "chart_name": "Transfers per Month",
+   "label": "Transfers per Month"
+  }
+ ],
+ "quick_lists": [
+  {
+   "document_type": "Library Book Transfer",
+   "label": "Recent Transfers",
+   "quick_list_filter": "[]"
+  }
+ ],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ]
+}

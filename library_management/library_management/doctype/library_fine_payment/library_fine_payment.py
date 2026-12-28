@@ -1,33 +1,21 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, fmt_money, formatdate, getdate, nowdate
+from frappe.utils import flt, fmt_money, formatdate, nowdate
 
 from library_management.constants import DocTypes, FineStatus, Tables, TxType
-from library_management.fines import get_settled, refresh_fine_status
+from library_management.fines import check_settlement, get_settled, refresh_fine_status
 
 
 class LibraryFinePayment(Document):
 	def validate(self):
-		tx = self.get_transaction()
-
-		if tx.docstatus != 1 or tx.type != TxType.RETURN:
-			frappe.throw(_("Fine payment can only be linked to a submitted Return transaction."))
-		if flt(tx.fine_amount) <= 0:
-			frappe.throw(_("Transaction {0} has no fine to pay.").format(self.library_transaction))
-		if self.member and self.member != tx.member:
-			frappe.throw(_("Member does not match the selected Library Transaction."))
-		if getdate(self.payment_date) < getdate(tx.date):
-			frappe.throw(_("Payment date cannot be before the return date ({0}).").format(tx.date))
-
+		self.validate_amounts()
+		tx = self.check_settlement()
 		self.member = tx.member
 		self.fine_amount = flt(tx.fine_amount)
-		self.validate_amounts()
 
 	def before_submit(self):
-		# Lock the Return row so two payments for the same fine cannot both fit under the fine amount
-		self.get_transaction(lock=True)
-		self.validate_amounts()
+		self.check_settlement(lock=True)
 
 	def on_submit(self):
 		refresh_fine_status(self.library_transaction)
@@ -79,17 +67,15 @@ class LibraryFinePayment(Document):
 			"balance": money(balance),
 		}
 
-	def get_transaction(self, lock=False):
-		tx = frappe.db.get_value(
-			DocTypes.TRANSACTION,
+	def check_settlement(self, lock=False):
+		return check_settlement(
+			self,
 			self.library_transaction,
-			["docstatus", "type", "member", "date", "fine_amount"],
-			as_dict=True,
-			for_update=lock,
+			self.member,
+			self.payment_date,
+			flt(self.paid_amount) + flt(self.waived_amount),
+			lock=lock,
 		)
-		if not tx:
-			frappe.throw(_("Transaction {0} does not exist.").format(self.library_transaction))
-		return tx
 
 	def validate_amounts(self):
 		paid, waived = flt(self.paid_amount), flt(self.waived_amount)
@@ -100,15 +86,6 @@ class LibraryFinePayment(Document):
 			frappe.throw(_("Enter a paid amount or a waived amount greater than zero."))
 		if paid > 0 and not self.payment_mode:
 			frappe.throw(_("Payment Mode is required when an amount is paid."))
-
-		already_paid, already_waived = get_settled(self.library_transaction, exclude=self.name)
-		settled = flt(already_paid + already_waived, 2)
-		if flt(settled + paid + waived, 2) > flt(self.fine_amount, 2):
-			frappe.throw(
-				_("Total settled amount ({0}) cannot exceed the fine amount ({1}). Already settled: {2}.").format(
-					flt(settled + paid + waived, 2), flt(self.fine_amount, 2), settled
-				)
-			)
 
 
 def send_receipt_email(payment):

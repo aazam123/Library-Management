@@ -36,7 +36,8 @@
    "label": "Return Transaction",
    "options": "Library Transaction",
    "reqd": 1,
-   "description": "Only Returns with an Unpaid or Partially Paid fine are listed"
+   "description": "Only Returns with an Unpaid or Partially Paid fine are listed",
+   "search_index": 1
   },
   {
    "fetch_from": "library_transaction.book",
@@ -115,7 +116,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-24 11:14:06.207754",
+ "modified": "2026-12-28 10:52:32.661274",
  "modified_by": "Administrator",
  "module": "library_management",
  "name": "Library Fine Payment",

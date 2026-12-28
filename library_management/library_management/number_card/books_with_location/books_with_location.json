@@ -1,0 +1,22 @@
+{
+ "doctype": "Number Card",
+ "name": "Books With Location",
+ "label": "Books With Location",
+ "type": "Document Type",
+ "document_type": "Book",
+ "function": "Count",
+ "color": "#E34AA6",
+ "show_percentage_stats": 0,
+ "show_full_number": 0,
+ "filters_json": "[[\"Book\", \"location\", \"is\", \"set\", false]]",
+ "dynamic_filters_json": "[]",
+ "is_public": 1,
+ "is_standard": 1,
+ "creation": "2026-12-28 11:38:02.272113",
+ "modified": "2026-12-28 11:38:02.272113",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management"
+}

@@ -3,6 +3,8 @@
 // A tab is named after its workspace unless the page starts with an H3 heading, which then names it.
 const MODULE = "library_management";
 const TAB_HEADING = /class="[^"]*\bh3\b/;
+// Pages whose shortcuts are shown as large cards with an icon
+const ROOMY_PAGES = ["Library Membership Renewals", "Library Fine Waivers", "Library Book Transfers"];
 
 function get_tab_label(page) {
 	const first = JSON.parse(page.content || "[]")[0];
@@ -22,8 +24,7 @@ frappe.views.Workspace = class LibraryWorkspace extends frappe.views.Workspace {
 		const workspace =
 			page.public && this.public_pages.find((p) => p.title === page.name && p.module === MODULE);
 		this.body.toggleClass("library-workspace", Boolean(workspace));
-		// Lets the CSS style a single page
-		this.body.attr("data-workspace", workspace ? page.name : null);
+		this.body.toggleClass("roomy-shortcuts", Boolean(workspace) && ROOMY_PAGES.includes(page.name));
 		if (workspace) set_accent(this.body[0], workspace);
 		// Before super: it blocks clicks on every .item-anchor, tabs included, while the page loads
 		this.make_tab_bar(page);

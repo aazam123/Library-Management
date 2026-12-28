@@ -2,6 +2,7 @@ import frappe
 from frappe.utils import add_days, cint, flt, getdate, nowdate
 
 from library_management.constants import REPORT_NAME, DocTypes, ReportMode, Tables, TxType
+from library_management.fines import SETTLEMENTS
 from library_management.library_management.report.overdue_books_and_fines.overdue_books_and_fines import (
 	get_overdue_rows,
 )
@@ -22,13 +23,21 @@ def get_unpaid_fines():
 		FROM {Tables.TRANSACTION} t
 		LEFT JOIN (
 			SELECT library_transaction, SUM(paid_amount + waived_amount) AS settled
-			FROM {Tables.FINE_PAYMENT} WHERE docstatus = 1 GROUP BY library_transaction
+			FROM {SETTLEMENTS} x GROUP BY library_transaction
 		) s ON s.library_transaction = t.name
 		WHERE t.docstatus = 1 AND t.type = %s AND t.fine_amount > 0
 		""",
 		TxType.RETURN,
 	)[0][0]
 	return {"value": max(0.0, flt(total)), "fieldtype": "Currency", **_report_route(ReportMode.UNPAID_FINES)}
+
+
+@frappe.whitelist()
+def get_waived_fines():
+	"""Number Card (Custom): fine forgiven, through Library Fine Waivers and within Library Fine Payments."""
+	frappe.has_permission(DocTypes.TRANSACTION, throw=True)
+	total = frappe.db.sql(f"SELECT IFNULL(SUM(waived_amount), 0) FROM {SETTLEMENTS} s")[0][0]
+	return {"value": flt(total), "fieldtype": "Currency", "route": ["List", DocTypes.FINE_WAIVER]}
 
 
 @frappe.whitelist()

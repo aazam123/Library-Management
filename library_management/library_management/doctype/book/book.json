@@ -9,6 +9,7 @@
   "author",
   "isbn",
   "status",
+  "location",
   "reserved_for",
   "reservation_expiry",
   "total_copies",
@@ -47,6 +48,14 @@
    "label": "Status",
    "options": "Available\nIssued\nUnavailable",
    "read_only": 1
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location",
+   "set_only_once": 1,
+   "in_standard_filter": 1,
+   "description": "Rack or wing. Later changes go through a Library Book Transfer"
   },
   {
    "fieldname": "reserved_for",
@@ -109,7 +118,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-24 01:38:57.000000",
+ "modified": "2026-12-28 11:27:31.504397",
  "modified_by": "Administrator",
  "module": "library_management",
  "name": "Book",
