@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "autoname": "format:RL-{#####}",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "library_member",
+  "section",
+  "seat_no",
+  "column_break_1",
+  "check_in",
+  "check_out",
+  "hours_spent",
+  "status",
+  "waiver_section",
+  "waiver_history_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "library_member",
+   "fieldtype": "Link",
+   "label": "Library Member",
+   "options": "Library Member",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section",
+   "fieldtype": "Select",
+   "label": "Section",
+   "options": "Reading Hall\nReference Desk\nDigital Lab\nPeriodicals",
+   "default": "Reading Hall",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "seat_no",
+   "fieldtype": "Data",
+   "label": "Seat No"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "check_in",
+   "fieldtype": "Datetime",
+   "label": "Check In",
+   "default": "Now",
+   "reqd": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "check_out",
+   "fieldtype": "Datetime",
+   "label": "Check Out",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "hours_spent",
+   "fieldtype": "Float",
+   "label": "Hours Spent",
+   "precision": "2",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Checked In\nChecked Out",
+   "default": "Checked In",
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "waiver_section",
+   "fieldtype": "Section Break",
+   "label": "Member Fine Waivers"
+  },
+  {
+   "fieldname": "waiver_history_html",
+   "fieldtype": "HTML",
+   "label": "Waiver History"
+  }
+ ],
+ "links": [],
+ "creation": "2026-12-28 12:06:48.557664",
+ "modified": "2026-12-28 15:29:10.599983",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "module": "library_management",
+ "name": "Library Reading Log",
+ "naming_rule": "Expression",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "role": "Librarian"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

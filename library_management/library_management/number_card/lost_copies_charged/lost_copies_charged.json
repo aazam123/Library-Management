@@ -1,0 +1,23 @@
+{
+ "doctype": "Number Card",
+ "name": "Lost Copies Charged",
+ "label": "Lost Copies Charged",
+ "type": "Document Type",
+ "document_type": "Library Damage Charge",
+ "function": "Sum",
+ "color": "#E34AA6",
+ "show_percentage_stats": 0,
+ "show_full_number": 0,
+ "filters_json": "[[\"Library Damage Charge\", \"docstatus\", \"=\", 1, false], [\"Library Damage Charge\", \"damage_type\", \"=\", \"Lost\", false]]",
+ "dynamic_filters_json": "[]",
+ "is_public": 1,
+ "is_standard": 1,
+ "creation": "2026-12-28 11:53:33.657689",
+ "modified": "2026-12-28 11:53:33.657689",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "aggregate_function_based_on": "quantity"
+}

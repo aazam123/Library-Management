@@ -1,0 +1,103 @@
+{
+ "doctype": "Workspace",
+ "name": "Library Damage Charges",
+ "label": "Library Damage Charges",
+ "title": "Library Damage Charges",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "tool",
+ "indicator_color": "gray",
+ "sequence_id": 9,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "creation": "2026-12-28 11:53:33.657689",
+ "modified": "2026-12-28 13:00:29.435019",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "content": "[{\"id\": \"dcd_ov\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Damage Charge Overview</b></span>\", \"col\": 12}}, {\"id\": \"dcd_c0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Damage Charges\", \"col\": 12}}, {\"id\": \"dcd_c1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Damage Charge Amount\", \"col\": 6}}, {\"id\": \"dcd_c2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Damage Charges This Month\", \"col\": 6}}, {\"id\": \"dcd_c3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lost Copies Charged\", \"col\": 12}}, {\"id\": \"dcd_c4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Draft Damage Charges\", \"col\": 6}}, {\"id\": \"dcd_c5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cancelled Damage Charges\", \"col\": 6}}, {\"id\": \"dcd_g2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Damage Charge Amount per Month\", \"col\": 12}}, {\"id\": \"dcd_g0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Damage Charges by Type\", \"col\": 6}}, {\"id\": \"dcd_g1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Damage Charges by Status\", \"col\": 6}}, {\"id\": \"dcd_qa\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"dcd_s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Damage Charge\", \"col\": 12}}, {\"id\": \"dcd_s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Drafts to Submit\", \"col\": 6}}, {\"id\": \"dcd_s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"All Damage Charges\", \"col\": 6}}, {\"id\": \"dcd_ql\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Recent Damage Charges\", \"col\": 12}}]",
+ "shortcuts": [
+  {
+   "type": "DocType",
+   "link_to": "Library Damage Charge",
+   "label": "New Damage Charge",
+   "doc_view": "New",
+   "color": "Green"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Damage Charge",
+   "label": "Drafts to Submit",
+   "doc_view": "List",
+   "color": "Orange",
+   "stats_filter": "[[\"Library Damage Charge\", \"status\", \"=\", \"Draft\"]]"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Damage Charge",
+   "label": "All Damage Charges",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Damage Charge\", \"name\", \"is\", \"set\"]]"
+  }
+ ],
+ "links": [],
+ "number_cards": [
+  {
+   "number_card_name": "Total Damage Charges",
+   "label": "Total Damage Charges"
+  },
+  {
+   "number_card_name": "Damage Charge Amount",
+   "label": "Damage Charge Amount"
+  },
+  {
+   "number_card_name": "Damage Charges This Month",
+   "label": "Damage Charges This Month"
+  },
+  {
+   "number_card_name": "Lost Copies Charged",
+   "label": "Lost Copies Charged"
+  },
+  {
+   "number_card_name": "Draft Damage Charges",
+   "label": "Draft Damage Charges"
+  },
+  {
+   "number_card_name": "Cancelled Damage Charges",
+   "label": "Cancelled Damage Charges"
+  }
+ ],
+ "charts": [
+  {
+   "chart_name": "Damage Charges by Type",
+   "label": "Damage Charges by Type"
+  },
+  {
+   "chart_name": "Damage Charges by Status",
+   "label": "Damage Charges by Status"
+  },
+  {
+   "chart_name": "Damage Charge Amount per Month",
+   "label": "Damage Charge Amount per Month"
+  }
+ ],
+ "quick_lists": [
+  {
+   "document_type": "Library Damage Charge",
+   "label": "Recent Damage Charges",
+   "quick_list_filter": "[]"
+  }
+ ],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ]
+}

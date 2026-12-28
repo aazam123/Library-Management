@@ -27,6 +27,7 @@ class DocTypes:
 	BOOK_REVIEW = "Library Book Review"
 	NOTICE = "Library Notice"
 	MEMBERSHIP_RENEWAL = "Library Membership Renewal"
+	READING_LOG = "Library Reading Log"
 
 
 class Tables:
@@ -107,6 +108,11 @@ class ChargeStatus:
 	CANCELLED = "Cancelled"
 
 
+class ReadingLogStatus:
+	CHECKED_IN = "Checked In"
+	CHECKED_OUT = "Checked Out"
+
+
 class BookRequestStatus:
 	PENDING = "Pending"
 	APPROVED = "Approved"
@@ -142,4 +148,5 @@ OPTION_SOURCES = {
 	TransferStatus: (DocTypes.BOOK_TRANSFER, "status"),
 	DamageType: (DocTypes.DAMAGE_CHARGE, "damage_type"),
 	ChargeStatus: (DocTypes.DAMAGE_CHARGE, "status"),
+	ReadingLogStatus: (DocTypes.READING_LOG, "status"),
 }

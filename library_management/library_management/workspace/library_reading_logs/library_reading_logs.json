@@ -1,0 +1,103 @@
+{
+ "doctype": "Workspace",
+ "name": "Library Reading Logs",
+ "label": "Library Reading Logs",
+ "title": "Library Reading Logs",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "education",
+ "indicator_color": "light-blue",
+ "sequence_id": 10,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "creation": "2026-12-28 12:27:10.016662",
+ "modified": "2026-12-28 13:00:29.445557",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "content": "[{\"id\": \"rld_ov\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reading Overview</b></span>\", \"col\": 12}}, {\"id\": \"rld_c0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Currently Checked In\", \"col\": 12}}, {\"id\": \"rld_c1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Reading Logs Today\", \"col\": 6}}, {\"id\": \"rld_c2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Reading Logs This Month\", \"col\": 6}}, {\"id\": \"rld_c3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Reading Logs\", \"col\": 12}}, {\"id\": \"rld_c4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Reading Hours\", \"col\": 6}}, {\"id\": \"rld_c5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Average Hours per Visit\", \"col\": 6}}, {\"id\": \"rld_g2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Reading Logs per Month\", \"col\": 12}}, {\"id\": \"rld_g0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Reading Logs by Section\", \"col\": 6}}, {\"id\": \"rld_g1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Reading Hours by Section\", \"col\": 6}}, {\"id\": \"rld_qa\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"rld_s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Reading Log\", \"col\": 12}}, {\"id\": \"rld_s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Checked In Now\", \"col\": 6}}, {\"id\": \"rld_s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"All Reading Logs\", \"col\": 6}}, {\"id\": \"rld_ql\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Recent Reading Logs\", \"col\": 12}}]",
+ "shortcuts": [
+  {
+   "type": "DocType",
+   "link_to": "Library Reading Log",
+   "label": "New Reading Log",
+   "doc_view": "New",
+   "color": "Green"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Reading Log",
+   "label": "Checked In Now",
+   "doc_view": "List",
+   "color": "Orange",
+   "stats_filter": "[[\"Library Reading Log\", \"status\", \"=\", \"Checked In\"]]"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Library Reading Log",
+   "label": "All Reading Logs",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": "[[\"Library Reading Log\", \"name\", \"is\", \"set\"]]"
+  }
+ ],
+ "links": [],
+ "number_cards": [
+  {
+   "number_card_name": "Currently Checked In",
+   "label": "Currently Checked In"
+  },
+  {
+   "number_card_name": "Reading Logs Today",
+   "label": "Reading Logs Today"
+  },
+  {
+   "number_card_name": "Reading Logs This Month",
+   "label": "Reading Logs This Month"
+  },
+  {
+   "number_card_name": "Total Reading Logs",
+   "label": "Total Reading Logs"
+  },
+  {
+   "number_card_name": "Total Reading Hours",
+   "label": "Total Reading Hours"
+  },
+  {
+   "number_card_name": "Average Hours per Visit",
+   "label": "Average Hours per Visit"
+  }
+ ],
+ "charts": [
+  {
+   "chart_name": "Reading Logs by Section",
+   "label": "Reading Logs by Section"
+  },
+  {
+   "chart_name": "Reading Hours by Section",
+   "label": "Reading Hours by Section"
+  },
+  {
+   "chart_name": "Reading Logs per Month",
+   "label": "Reading Logs per Month"
+  }
+ ],
+ "quick_lists": [
+  {
+   "document_type": "Library Reading Log",
+   "label": "Recent Reading Logs",
+   "quick_list_filter": "[]"
+  }
+ ],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "doctype": "Workspace",
+ "name": "MIS Report",
+ "label": "MIS Report",
+ "title": "MIS Report",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "chart",
+ "indicator_color": "darkgrey",
+ "sequence_id": 11,
+ "hide_custom": 0,
+ "for_user": "",
+ "parent_page": "",
+ "creation": "2026-12-28 12:41:19.896498",
+ "modified": "2026-12-28 14:31:36.636082",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "module": "library_management",
+ "content": "[{\"id\": \"mis_12\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>MIS Reports</b></span>\", \"col\": 12}}, {\"id\": \"mis_13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Complete MIS\", \"col\": 12}}, {\"id\": \"mis_14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library MIS\", \"col\": 6}}, {\"id\": \"mis_15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Management MIS\", \"col\": 6}}, {\"id\": \"mis_16\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Reservations MIS\", \"col\": 12}}, {\"id\": \"mis_17\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Book Reviews MIS\", \"col\": 6}}, {\"id\": \"mis_18\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Notices MIS\", \"col\": 6}}, {\"id\": \"mis_19\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Membership MIS\", \"col\": 12}}, {\"id\": \"mis_20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Fine Waivers MIS\", \"col\": 6}}, {\"id\": \"mis_21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Book Transfers MIS\", \"col\": 6}}, {\"id\": \"mis_22\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Damage Charges MIS\", \"col\": 6}}, {\"id\": \"mis_23\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Reading Logs MIS\", \"col\": 6}}]",
+ "shortcuts": [
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report",
+   "label": "Complete MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library",
+   "label": "Library MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Management",
+   "label": "Library Management MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Reservations",
+   "label": "Library Reservations MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Book%20Reviews",
+   "label": "Library Book Reviews MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Notices",
+   "label": "Library Notices MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Membership%20Renewals",
+   "label": "Library Membership MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Fine%20Waivers",
+   "label": "Library Fine Waivers MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Book%20Transfers",
+   "label": "Library Book Transfers MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Damage%20Charges",
+   "label": "Library Damage Charges MIS",
+   "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Reading%20Logs",
+   "label": "Library Reading Logs MIS",
+   "color": "Grey"
+  }
+ ],
+ "links": [],
+ "number_cards": [],
+ "charts": [],
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Librarian"
+  }
+ ]
+}
