@@ -11,7 +11,14 @@
   "Partially Paid": "yellow",
   "Paid": "green"
  },
+ "summary_indicators": {
+  "due": "Red",
+  "clear": "Green",
+  "estimate": "Orange",
+  "collected": "Blue"
+ },
  "chart": {
+  "type": "bar",
   "height": 280,
   "colors": [
    "#4CAF50"

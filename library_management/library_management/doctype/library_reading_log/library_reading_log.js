@@ -28,7 +28,7 @@ function load_fine_waivers(frm) {
 		});
 }
 
-function waiver_history({ waivers, count, total_waived }) {
+function waiver_history({ doctype, waivers, count, total_waived }) {
 	if (!count) {
 		return `<p class="text-muted">${__("No fine waivers found for this member.")}</p>`;
 	}
@@ -36,7 +36,7 @@ function waiver_history({ waivers, count, total_waived }) {
 	const rows = waivers
 		.map(
 			(w) => `<tr>
-				<td><a href="/app/library-fine-waiver/${w.name}">${w.name}</a></td>
+				<td>${frappe.utils.get_form_link(doctype, w.name, true)}</td>
 				<td>${frappe.datetime.str_to_user(w.waiver_date)}</td>
 				<td>${w.transaction}</td>
 				<td>${format_currency(w.waived_amount)}</td>

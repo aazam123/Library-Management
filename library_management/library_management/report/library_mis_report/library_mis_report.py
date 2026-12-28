@@ -2,31 +2,32 @@ from dataclasses import dataclass, field
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, cint, date_diff, flt, formatdate, get_first_day, getdate, nowdate
+from frappe.utils import add_days, date_diff, flt, formatdate, get_first_day, getdate, nowdate
 
 from library_management.constants import (
+	OPEN_REQUEST_STATUSES,
 	BookStatus,
 	DamageType,
 	DocTypes,
 	ReadingLogStatus,
+	Reports,
 	ReservationStatus,
 	StockEntryType,
 	TxType,
+	Workspaces,
 )
 from library_management.library_management.card_methods import get_memberships_due_for_renewal
-from library_management.library_management.report.library_book_requests_summary.library_book_requests_summary import (
-	ACTIVE_STATUSES,
-)
+from library_management.library_management.doctype.library_book_review.library_book_review import get_max_stars
 from library_management.library_management.report.overdue_books_and_fines.overdue_books_and_fines import (
 	get_overdue_rows,
 )
+from library_management.report_config import load_report_config
 
 SUBMITTED = {"docstatus": 1}
 DRAFT = {"docstatus": 0}
 CANCELLED = {"docstatus": 2}
 
 UNIT_FIELDTYPES = {"Count": "Int", "Amount": "Currency", "Hours": "Float", "Stars": "Float"}
-SUMMARY_CARDS = 5
 
 
 @dataclass
@@ -61,10 +62,6 @@ class Metric:
 		return flt(value, 2)
 
 
-def get_max_stars():
-	return cint(frappe.get_meta(DocTypes.BOOK_REVIEW).get_field("rating").options) or 5
-
-
 def get_modules():
 	"""Workspace -> its metrics, in sidebar order."""
 	today = nowdate()
@@ -72,9 +69,10 @@ def get_modules():
 	reservation, renewal, waiver = DocTypes.RESERVATION, DocTypes.MEMBERSHIP_RENEWAL, DocTypes.FINE_WAIVER
 	transfer, log = DocTypes.BOOK_TRANSFER, DocTypes.READING_LOG
 	review, notice = DocTypes.BOOK_REVIEW, DocTypes.NOTICE
+	low_rating = load_report_config(Reports.MIS)["low_rating_stars"] / get_max_stars()
 
 	return {
-		"Library": [
+		Workspaces.LIBRARY: [
 			Metric("Total Books", DocTypes.BOOK),
 			Metric("Issued Books", DocTypes.BOOK, filters={"status": BookStatus.ISSUED}),
 			Metric("Overdue Books", tx, getter=lambda: len(get_overdue_rows(frappe._dict(), getdate(today)))),
@@ -87,7 +85,7 @@ def get_modules():
 				filters={**SUBMITTED, "from_date": ("<=", today), "to_date": (">=", today)},
 			),
 		],
-		"Library Management": [
+		Workspaces.MANAGEMENT: [
 			Metric("Books Issued", tx, "date", {**SUBMITTED, "type": TxType.ISSUE}, headline="Issued"),
 			Metric("Books Returned", tx, "date", {**SUBMITTED, "type": TxType.RETURN}, headline="Returned"),
 			Metric(
@@ -114,9 +112,9 @@ def get_modules():
 				)
 			),
 			Metric("New Book Requests", DocTypes.BOOK_REQUEST, "request_date"),
-			Metric("Open Book Requests", DocTypes.BOOK_REQUEST, filters={"status": ("in", ACTIVE_STATUSES)}),
+			Metric("Open Book Requests", DocTypes.BOOK_REQUEST, filters={"status": ("in", OPEN_REQUEST_STATUSES)}),
 		],
-		"Library Reservations": [
+		Workspaces.RESERVATIONS: [
 			Metric("Reservations Made", reservation, "reservation_date", {"docstatus": ("!=", 0)}, headline="Reserved"),
 			Metric("Reservations Fulfilled", reservation, "reservation_date", {"status": ReservationStatus.FULFILLED}),
 			Metric("Reservations Expired", reservation, "reservation_date", {"status": ReservationStatus.EXPIRED}),
@@ -125,18 +123,18 @@ def get_modules():
 				"Active Reservations", reservation, filters={**SUBMITTED, "status": ReservationStatus.RESERVED}
 			),
 		],
-		"Library Book Reviews": [
+		Workspaces.BOOK_REVIEWS: [
 			Metric("Reviews Received", review, "review_date", headline="Reviews"),
 			Metric("Average Rating", review, "review_date", aggregate="avg(rating)", unit="Stars"),
 			Metric("Five Star Reviews", review, "review_date", {"rating": 1}),
-			Metric("Low Ratings", review, "review_date", {"rating": ("<=", 0.4)}),
+			Metric("Low Ratings", review, "review_date", {"rating": ("<=", low_rating)}),
 		],
-		"Library Notices": [
+		Workspaces.NOTICES: [
 			Metric("Notices Published", notice, "publish_from", headline="Notices"),
 			Metric("Active Notices", notice, filters={"publish_from": ("<=", today), "publish_to": (">=", today)}),
 			Metric("Upcoming Notices", notice, filters={"publish_from": (">", today)}),
 		],
-		"Library Membership Renewals": [
+		Workspaces.MEMBERSHIP_RENEWALS: [
 			Metric("Renewals Completed", renewal, "renewal_date", SUBMITTED, headline="Renewals"),
 			Metric("Renewal Fees Collected", renewal, "renewal_date", SUBMITTED, "sum(renewal_fee)", "Amount"),
 			Metric("Renewals Cancelled", renewal, "renewal_date", CANCELLED),
@@ -145,19 +143,19 @@ def get_modules():
 				"Due for Renewal", DocTypes.MEMBERSHIP, getter=lambda: get_memberships_due_for_renewal()["value"]
 			),
 		],
-		"Library Fine Waivers": [
+		Workspaces.FINE_WAIVERS: [
 			Metric("Waivers Approved", waiver, "waiver_date", SUBMITTED, headline="Waivers"),
 			Metric("Approved Waiver Amount", waiver, "waiver_date", SUBMITTED, "sum(waived_amount)", "Amount"),
 			Metric("Waivers Cancelled", waiver, "waiver_date", CANCELLED),
 			Metric("Draft Waivers", waiver, filters=DRAFT),
 		],
-		"Library Book Transfers": [
+		Workspaces.BOOK_TRANSFERS: [
 			Metric("Transfers Completed", transfer, "transfer_date", SUBMITTED, headline="Transfers"),
 			Metric("Transfers Cancelled", transfer, "transfer_date", CANCELLED),
 			Metric("Draft Transfers", transfer, filters=DRAFT),
 			Metric("Books Without Location", DocTypes.BOOK, filters={"location": ("is", "not set")}),
 		],
-		"Library Damage Charges": [
+		Workspaces.DAMAGE_CHARGES: [
 			Metric("Damage Charges Made", charge, "charge_date", SUBMITTED, headline="Damages"),
 			Metric("Damage Charge Amount", charge, "charge_date", SUBMITTED, "sum(charge_amount)", "Amount"),
 			*(
@@ -173,7 +171,7 @@ def get_modules():
 			Metric("Damage Charges Cancelled", charge, "charge_date", CANCELLED),
 			Metric("Draft Damage Charges", charge, filters=DRAFT),
 		],
-		"Library Reading Logs": [
+		Workspaces.READING_LOGS: [
 			Metric("Reading Room Visits", log, "check_in", headline="Visits"),
 			Metric("Reading Hours", log, "check_in", aggregate="sum(hours_spent)", unit="Hours"),
 			Metric(
@@ -254,9 +252,10 @@ def get_data(module, period, previous):
 
 
 def get_summary(data):
+	"""The first rows as cards, as many as there are colours for."""
 	return [
 		{"label": row.particular, "value": row.value, "datatype": row.fieldtype, "indicator": color}
-		for row, color in zip(data[:SUMMARY_CARDS], ("Blue", "Orange", "Red", "Green", "Purple"), strict=False)
+		for row, color in zip(data, load_report_config(Reports.MIS)["summary_indicators"], strict=False)
 	]
 
 
@@ -276,17 +275,19 @@ def get_chart_data(data, module):
 				{"name": _("Previous Period"), "values": [row.previous for row in rows]},
 			],
 		},
-		"type": "bar",
-		"height": 280,
-		"colors": ["#7C5CFC", "#C9C2F5"],
+		**load_report_config(Reports.MIS)["chart"],
 	}
 
 
 @frappe.whitelist()
 def get_report_config():
-	"""Modules for the report's filter, with the colour of each module's workspace."""
+	"""Modules for the report's filter with the colour of each module's workspace, and the Change % colours."""
 	modules = list(get_modules())
 	colors = frappe.get_all(
 		"Workspace", filters={"name": ("in", modules)}, fields=["name", "indicator_color"], as_list=True
 	)
-	return {"modules": modules, "colors": dict(colors)}
+	return {
+		"modules": modules,
+		"colors": dict(colors),
+		"change_colors": load_report_config(Reports.MIS)["change_colors"],
+	}

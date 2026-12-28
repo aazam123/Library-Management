@@ -38,7 +38,8 @@ frappe.query_reports["Library MIS Report"] = {
 			// Each row has its own unit
 			if (column.fieldname !== "change") return frappe.format(value, { fieldtype: data.fieldtype });
 			// Only the direction: whether more is good depends on the row (books issued, copies lost)
-			const color = value > 0 ? "blue" : value < 0 ? "orange" : "gray";
+			const colors = frappe.query_report?.report_config?.change_colors || {};
+			const color = (value > 0 ? colors.up : value < 0 ? colors.down : colors.none) || "";
 			return `<div class="text-right"><span class="indicator-pill ${color}">${value > 0 ? "+" : ""}${value}%</span></div>`;
 		}
 

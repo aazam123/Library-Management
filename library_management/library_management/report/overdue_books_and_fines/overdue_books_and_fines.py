@@ -1,13 +1,21 @@
-import json
 from collections import defaultdict
 
 import frappe
 from frappe import _
 from frappe.utils import date_diff, flt, formatdate, getdate, nowdate
 
-from library_management.constants import DocTypes, FineStatus, ReportMode, ReportRow, Tables, TxType
+from library_management.constants import (
+	DocTypes,
+	FineStatus,
+	ReportMode,
+	ReportRow,
+	Reports,
+	Tables,
+	TxType,
+)
 from library_management.fines import SETTLEMENTS
 from library_management.loans import get_open_issues
+from library_management.report_config import load_report_config
 
 
 def execute(filters=None):
@@ -146,16 +154,10 @@ def get_unpaid_fine_rows(filters, as_on_date):
 	)
 
 
-def get_config():
-	"""Report presentation settings (mode list, status colours, chart look) shared with the report JS."""
-	with open(frappe.get_app_path("library_management", "library_management", "report", "overdue_books_and_fines", "report_config.json")) as f:
-		return json.load(f)
-
-
 @frappe.whitelist()
 def get_report_config():
 	"""Config for the report JS: static options from report_config.json plus names that live in constants.py."""
-	return {**get_config(), "member_doctype": DocTypes.MEMBER}
+	return {**load_report_config(Reports.OVERDUE), "member_doctype": DocTypes.MEMBER}
 
 
 def get_chart_data(data):
@@ -169,16 +171,13 @@ def get_chart_data(data):
 	if not monthly_totals:
 		return None
 
-	config = get_config()
 	months = sorted(monthly_totals)
 	return {
 		"data": {
 			"labels": [formatdate(f"{m}-01", "MMM YYYY") for m in months],
 			"datasets": [{"name": _("Collected Fines"), "values": [flt(monthly_totals[m], 2) for m in months]}],
 		},
-		"type": "bar",
-		"height": config["chart"]["height"],
-		"colors": config["chart"]["colors"],
+		**load_report_config(Reports.OVERDUE)["chart"],
 		"fieldtype": "Currency",
 	}
 
@@ -187,30 +186,31 @@ def get_summary(data):
 	overdue = [r for r in data if r["record_type"] == ReportRow.OVERDUE_BOOK]
 	unpaid = [r for r in data if r["record_type"] == ReportRow.UNPAID_FINE]
 	collected = [r for r in data if r["record_type"] == ReportRow.COLLECTED_FINE]
+	indicators = load_report_config(Reports.OVERDUE)["summary_indicators"]
 
 	return [
 		{
 			"value": len(overdue),
 			"label": _("Overdue Books"),
 			"datatype": "Int",
-			"indicator": "Red" if overdue else "Green",
+			"indicator": indicators["due"] if overdue else indicators["clear"],
 		},
 		{
 			"value": sum(flt(r["fine_amount"]) for r in overdue),
 			"label": _("Estimated Pending Fine"),
 			"datatype": "Currency",
-			"indicator": "Orange",
+			"indicator": indicators["estimate"],
 		},
 		{
 			"value": sum(flt(r["fine_amount"]) for r in unpaid),
 			"label": _("Unpaid Fines (Returned Books)"),
 			"datatype": "Currency",
-			"indicator": "Red" if unpaid else "Green",
+			"indicator": indicators["due"] if unpaid else indicators["clear"],
 		},
 		{
 			"value": sum(flt(r["fine_amount"]) for r in collected),
 			"label": _("Collected Fines"),
 			"datatype": "Currency",
-			"indicator": "Blue",
+			"indicator": indicators["collected"],
 		},
 	]

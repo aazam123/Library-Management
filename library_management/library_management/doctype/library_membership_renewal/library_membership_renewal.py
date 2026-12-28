@@ -1,7 +1,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import add_days, add_years, flt, formatdate, getdate, nowdate
+from frappe.utils import add_days, add_months, cint, flt, formatdate, getdate, nowdate
 
 from library_management.constants import DocTypes, RenewalStatus
 
@@ -17,7 +17,7 @@ class LibraryMembershipRenewal(Document):
 		if not self.new_from_date:
 			self.new_from_date = suggested["new_from_date"]
 		if not self.new_to_date:
-			self.new_to_date = add_years(self.new_from_date, 1)
+			self.new_to_date = get_renewal_end(self.new_from_date)
 
 		if getdate(self.new_to_date) <= getdate(self.new_from_date):
 			frappe.throw(_("New To Date must be after New From Date."))
@@ -79,8 +79,13 @@ def send_renewal_email(renewal):
 	)
 
 
+def get_renewal_end(start):
+	"""End of a renewal that starts on `start`, by the period set in Library Settings."""
+	return add_months(start, cint(frappe.db.get_single_value(DocTypes.SETTINGS, "renewal_months")))
+
+
 def suggest_renewal(member):
-	"""Latest membership of the member and a one-year period that follows it.
+	"""Latest membership of the member and the renewal period that follows it.
 
 	A membership that has already lapsed is renewed from today, so the member does not pay for the gap.
 	"""
@@ -97,7 +102,7 @@ def suggest_renewal(member):
 	return {
 		"previous_membership": latest[0].name if latest else None,
 		"new_from_date": start,
-		"new_to_date": add_years(start, 1),
+		"new_to_date": get_renewal_end(start),
 	}
 
 

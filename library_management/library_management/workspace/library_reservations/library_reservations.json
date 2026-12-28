@@ -22,7 +22,7 @@
  "is_hidden": 0,
  "label": "Library Reservations",
  "links": [],
- "modified": "2026-12-28 13:00:29.417876",
+ "modified": "2026-12-28 16:38:12.674170",
  "modified_by": "tmp.lib@example.com",
  "module": "library_management",
  "name": "Library Reservations",
@@ -77,7 +77,8 @@
    "doc_view": "New",
    "label": "New Reservation",
    "link_to": "Library Reservation",
-   "type": "DocType"
+   "type": "DocType",
+   "icon": "new"
   },
   {
    "color": "Orange",
@@ -86,7 +87,8 @@
    "label": "Active Holds",
    "link_to": "Library Reservation",
    "stats_filter": "[[\"Library Reservation\", \"status\", \"=\", \"Reserved\"], [\"Library Reservation\", \"docstatus\", \"=\", 1]]",
-   "type": "DocType"
+   "type": "DocType",
+   "icon": "active"
   },
   {
    "color": "Grey",
@@ -94,7 +96,8 @@
    "label": "All Reservations",
    "link_to": "Library Reservation",
    "stats_filter": "[[\"Library Reservation\", \"name\", \"is\", \"set\"]]",
-   "type": "DocType"
+   "type": "DocType",
+   "icon": "list"
   }
  ],
  "title": "Library Reservations"

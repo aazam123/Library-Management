@@ -50,9 +50,10 @@ def send_notice_email(notice):
 	if not recipients:
 		return
 
+	settings = frappe.get_single(DocTypes.SETTINGS)
 	frappe.sendmail(
 		recipients=recipients,
-		subject=_("[Library Notice] {0}").format(doc.title),
+		subject=f"{settings.notice_subject or ''} {doc.title}".strip(),
 		template="library_notice",
 		args={
 			"title": doc.title,
@@ -60,7 +61,7 @@ def send_notice_email(notice):
 			"message": doc.message,
 			"valid_from": formatdate(doc.publish_from),
 			"valid_to": formatdate(doc.publish_to),
-			"library_name": frappe.db.get_single_value(DocTypes.SETTINGS, "library_name"),
+			"library_name": settings.library_name,
 		},
 		reference_doctype=doc.doctype,
 		reference_name=doc.name,

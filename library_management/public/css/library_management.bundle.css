@@ -96,7 +96,8 @@
 	--shortcut: var(--pink-500);
 }
 
-/* Shortcuts: roomy cards with an icon badge. A shortcut that is not named below gets the book icon */
+/* Shortcuts: roomy cards with an icon badge. The badge follows the Icon of the Workspace Shortcut:
+   chart, renew, new, draft, active or list. A shortcut without one gets the book icon */
 .library-workspace .widget.shortcut-widget-box {
 	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7C10 5.5 7 5 3 5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2V5c-4 0-7 .5-9 2zM12 7v13'/%3E%3C/svg%3E");
 	position: relative;
@@ -150,26 +151,26 @@
 	font-size: var(--text-lg);
 	font-weight: 600;
 }
-.library-workspace .widget:is([aria-label$=" MIS"], [aria-label="Library Dashboard"], [aria-label="Overdue Books and Fines"], [aria-label="Book Stock Balance"], [aria-label="Library Book Requests Summary"]) {
+.library-workspace .widget[data-shortcut-icon="chart"] {
 	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v16h16M9 16v-5M13 16V8M17 16v-3'/%3E%3C/svg%3E");
 }
-.library-workspace .widget[aria-label="Renew Membership"] {
+.library-workspace .widget[data-shortcut-icon="renew"] {
 	--shortcut: var(--green-600);
 	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14.5-3.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 3.5L20 15M20 20v-5h-5'/%3E%3C/svg%3E");
 }
-.library-workspace .widget[aria-label^="New "] {
+.library-workspace .widget[data-shortcut-icon="new"] {
 	--shortcut: var(--green-600);
 	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
 }
-.library-workspace .widget[aria-label="Drafts to Submit"] {
+.library-workspace .widget[data-shortcut-icon="draft"] {
 	--shortcut: var(--orange-500);
 	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16zM13 7l4 4M13 20h7'/%3E%3C/svg%3E");
 }
-.library-workspace .widget:is([aria-label="Checked In Now"], [aria-label="Active Now"], [aria-label="Active Holds"]) {
+.library-workspace .widget[data-shortcut-icon="active"] {
 	--shortcut: var(--orange-500);
 	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0'/%3E%3C/svg%3E");
 }
-.library-workspace .widget[aria-label^="All "] {
+.library-workspace .widget[data-shortcut-icon="list"] {
 	--shortcut: var(--blue-500);
 	--shortcut-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'/%3E%3C/svg%3E");
 }

@@ -294,7 +294,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-28 13:04:47.299967",
+ "modified": "2026-12-28 16:38:12.674170",
  "modified_by": "Administrator",
  "module": "library_management",
  "name": "Library Management",
@@ -493,7 +493,8 @@
    "link_to": "Book",
    "label": "New Book",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -501,20 +502,23 @@
    "label": "All Books",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Book\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Book\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "type": "Report",
    "link_to": "Book Stock Balance",
    "label": "Book Stock Balance",
-   "color": "Red"
+   "color": "Red",
+   "icon": "chart"
   },
   {
    "type": "DocType",
    "link_to": "Library Member",
    "label": "New Member",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -522,14 +526,16 @@
    "label": "All Members",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Member\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Member\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "type": "DocType",
    "link_to": "Library Membership",
    "label": "New Membership",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -537,14 +543,16 @@
    "label": "All Memberships",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Membership\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Membership\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "type": "DocType",
    "link_to": "Library Membership Renewal",
    "label": "Renew Membership",
    "doc_view": "New",
-   "color": "Green"
+   "color": "Green",
+   "icon": "renew"
   },
   {
    "type": "DocType",
@@ -552,14 +560,16 @@
    "label": "All Renewals",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Membership Renewal\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Membership Renewal\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "type": "DocType",
    "link_to": "Library Transaction",
    "label": "New Transaction",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -567,21 +577,24 @@
    "label": "All Transactions",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Transaction\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Transaction\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "color": "Red",
    "label": "Overdue Books and Fines",
    "link_to": "Overdue Books and Fines",
    "report_ref_doctype": "Library Transaction",
-   "type": "Report"
+   "type": "Report",
+   "icon": "chart"
   },
   {
    "type": "DocType",
    "link_to": "Library Fine Payment",
    "label": "New Fine Payment",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -589,14 +602,16 @@
    "label": "All Fine Payments",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Fine Payment\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Fine Payment\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "type": "DocType",
    "link_to": "Library Fine Waiver",
    "label": "New Fine Waiver",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -604,14 +619,16 @@
    "label": "All Fine Waivers",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Fine Waiver\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Fine Waiver\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "type": "DocType",
    "link_to": "Library Damage Charge",
    "label": "New Damage Charge",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -619,14 +636,16 @@
    "label": "All Damage Charges",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Damage Charge\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Damage Charge\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "type": "DocType",
    "link_to": "Library Stock Entry",
    "label": "New Stock Entry",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -634,14 +653,16 @@
    "label": "All Stock Entries",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Stock Entry\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Stock Entry\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "type": "DocType",
    "link_to": "Library Book Transfer",
    "label": "New Book Transfer",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -649,14 +670,16 @@
    "label": "All Book Transfers",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Book Transfer\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Book Transfer\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "type": "DocType",
    "link_to": "Library Book Request",
    "label": "New Book Request",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -664,7 +687,8 @@
    "label": "All Book Requests",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Book Request\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Book Request\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   },
   {
    "color": "Orange",
@@ -672,7 +696,8 @@
    "label": "Library Book Requests Summary",
    "link_to": "Library Book Requests Summary",
    "report_ref_doctype": "Library Book Request",
-   "type": "Report"
+   "type": "Report",
+   "icon": "chart"
   },
   {
    "color": "Blue",
@@ -706,7 +731,8 @@
    "link_to": "Library Reading Log",
    "label": "New Reading Log",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -714,7 +740,8 @@
    "label": "All Reading Logs",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Reading Log\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Reading Log\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   }
  ],
  "title": "Library Management"

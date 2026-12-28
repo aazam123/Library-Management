@@ -12,7 +12,7 @@
  "for_user": "",
  "parent_page": "",
  "creation": "2026-12-28 12:41:19.896498",
- "modified": "2026-12-28 14:31:36.636082",
+ "modified": "2026-12-28 16:38:12.674170",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -24,67 +24,78 @@
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report",
    "label": "Complete MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library",
    "label": "Library MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Management",
    "label": "Library Management MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Reservations",
    "label": "Library Reservations MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Book%20Reviews",
    "label": "Library Book Reviews MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Notices",
    "label": "Library Notices MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Membership%20Renewals",
    "label": "Library Membership MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Fine%20Waivers",
    "label": "Library Fine Waivers MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Book%20Transfers",
    "label": "Library Book Transfers MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Damage%20Charges",
    "label": "Library Damage Charges MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   },
   {
    "type": "URL",
    "url": "/app/query-report/Library%20MIS%20Report?module=Library%20Reading%20Logs",
    "label": "Library Reading Logs MIS",
-   "color": "Grey"
+   "color": "Grey",
+   "icon": "chart"
   }
  ],
  "links": [],

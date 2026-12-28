@@ -1,20 +1,16 @@
-import json
-
 import frappe
 from frappe import _
 from frappe.utils import cint, flt
 
-from library_management.constants import BookRequestStatus, DocTypes
-
-# Shown when no status is picked: requests the library still has to act on
-ACTIVE_STATUSES = (BookRequestStatus.PENDING, BookRequestStatus.APPROVED, BookRequestStatus.ORDERED)
+from library_management.constants import OPEN_REQUEST_STATUSES, DocTypes, Reports
+from library_management.report_config import load_report_config
 
 
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
-	statuses = [filters.status] if filters.status else ACTIVE_STATUSES
+	statuses = [filters.status] if filters.status else OPEN_REQUEST_STATUSES
 	data = get_data(filters, statuses)
-	config = get_config()
+	config = load_report_config(Reports.BOOK_REQUESTS)
 
 	return get_columns(), data, None, get_chart_data(data, statuses, config), get_summary(data, statuses, config)
 
@@ -97,14 +93,12 @@ def get_chart_data(data, statuses, config):
 	}
 
 
-def get_config():
-	"""Colours and chart look, shared with the report JS."""
-	with open(frappe.get_app_path("library_management", "library_management", "report", "library_book_requests_summary", "report_config.json")) as f:
-		return json.load(f)
-
-
 @frappe.whitelist()
 def get_report_config():
 	"""Config for the report JS plus names that are defined by the DocTypes."""
 	status = frappe.get_meta(DocTypes.BOOK_REQUEST).get_field("status")
-	return {**get_config(), "member_doctype": DocTypes.MEMBER, "statuses": status.options.split("\n")}
+	return {
+		**load_report_config(Reports.BOOK_REQUESTS),
+		"member_doctype": DocTypes.MEMBER,
+		"statuses": status.options.split("\n"),
+	}

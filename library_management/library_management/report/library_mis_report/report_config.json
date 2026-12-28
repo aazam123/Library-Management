@@ -1,0 +1,23 @@
+{
+ "low_rating_stars": 2,
+ "summary_indicators": [
+  "Blue",
+  "Orange",
+  "Red",
+  "Green",
+  "Purple"
+ ],
+ "change_colors": {
+  "up": "blue",
+  "down": "orange",
+  "none": "gray"
+ },
+ "chart": {
+  "type": "bar",
+  "height": 280,
+  "colors": [
+   "#7C5CFC",
+   "#C9C2F5"
+  ]
+ }
+}

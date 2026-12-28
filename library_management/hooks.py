@@ -18,7 +18,7 @@ add_to_apps_screen = [
 	{
 		"name": "library_management",
 		"logo": "/assets/library_management/images/library.svg",
-		"title": "Library Management",
+		"title": constants.APP_TITLE,
 		"route": "/app/library",
 		"has_permission": "library_management.permissions.has_app_permission",
 	}

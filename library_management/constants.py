@@ -8,7 +8,32 @@ option can never silently break the code.
 ADMIN_ROLE = "System Manager"
 LIBRARIAN_ROLE = "Librarian"
 MODULE = "library_management"
-REPORT_NAME = "Overdue Books and Fines"
+APP_TITLE = "Library Management"
+
+# Source of a Library Book Transfer whose book has no location yet; the Book itself keeps an empty one
+UNASSIGNED_LOCATION = "Unassigned"
+
+
+class Reports:
+	OVERDUE = "Overdue Books and Fines"
+	STOCK_BALANCE = "Book Stock Balance"
+	BOOK_REQUESTS = "Library Book Requests Summary"
+	MIS = "Library MIS Report"
+
+
+class Workspaces:
+	"""The pages that have their own section in the MIS report."""
+
+	LIBRARY = "Library"
+	MANAGEMENT = "Library Management"
+	RESERVATIONS = "Library Reservations"
+	BOOK_REVIEWS = "Library Book Reviews"
+	NOTICES = "Library Notices"
+	MEMBERSHIP_RENEWALS = "Library Membership Renewals"
+	FINE_WAIVERS = "Library Fine Waivers"
+	BOOK_TRANSFERS = "Library Book Transfers"
+	DAMAGE_CHARGES = "Library Damage Charges"
+	READING_LOGS = "Library Reading Logs"
 
 
 class DocTypes:
@@ -119,6 +144,10 @@ class BookRequestStatus:
 	ORDERED = "Ordered"
 	RECEIVED = "Received"
 	REJECTED = "Rejected"
+
+
+# Requests the library still has to act on
+OPEN_REQUEST_STATUSES = (BookRequestStatus.PENDING, BookRequestStatus.APPROVED, BookRequestStatus.ORDERED)
 
 
 class ReportRow:

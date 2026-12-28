@@ -12,7 +12,7 @@
  "for_user": "",
  "parent_page": "",
  "creation": "2026-12-25 11:42:46.000000",
- "modified": "2026-12-28 13:00:29.464326",
+ "modified": "2026-12-28 16:38:12.674170",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -25,7 +25,8 @@
    "link_to": "Library Notice",
    "label": "New Notice",
    "doc_view": "New",
-   "color": "Blue"
+   "color": "Blue",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -34,7 +35,8 @@
    "doc_view": "List",
    "color": "Green",
    "format": "{} Active",
-   "stats_filter": "[[\"Library Notice\", \"publish_from\", \"<=\", frappe.datetime.get_today()], [\"Library Notice\", \"publish_to\", \">=\", frappe.datetime.get_today()]]"
+   "stats_filter": "[[\"Library Notice\", \"publish_from\", \"<=\", frappe.datetime.get_today()], [\"Library Notice\", \"publish_to\", \">=\", frappe.datetime.get_today()]]",
+   "icon": "active"
   },
   {
    "type": "DocType",
@@ -42,7 +44,8 @@
    "label": "All Notices",
    "doc_view": "List",
    "color": "Cyan",
-   "stats_filter": "[[\"Library Notice\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Notice\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   }
  ],
  "links": [],

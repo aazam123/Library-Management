@@ -1,10 +1,9 @@
-import json
-
 import frappe
 from frappe import _
 from frappe.utils import cint
 
-from library_management.constants import DocTypes, Tables, TxType
+from library_management.constants import DocTypes, Reports, Tables, TxType
+from library_management.report_config import load_report_config
 
 
 def execute(filters=None):
@@ -12,7 +11,7 @@ def execute(filters=None):
 
 	columns = get_columns()
 	rows = get_book_stock_rows(filters)
-	config = get_config()
+	config = load_report_config(Reports.STOCK_BALANCE)
 	chart = get_chart_data(rows, config)
 	report_summary = get_summary(rows, config)
 
@@ -175,14 +174,12 @@ def get_chart_data(rows, config):
 	}
 
 
-def get_config():
-	"""Thresholds, colours and chart look, shared with the report JS."""
-	with open(frappe.get_app_path("library_management", "library_management", "report", "book_stock_balance", "report_config.json")) as f:
-		return json.load(f)
-
-
 @frappe.whitelist()
 def get_report_config():
 	"""Config for the report JS plus names that are defined by the DocTypes."""
 	status = frappe.get_meta(DocTypes.BOOK).get_field("status")
-	return {**get_config(), "book_doctype": DocTypes.BOOK, "statuses": status.options.split("\n")}
+	return {
+		**load_report_config(Reports.STOCK_BALANCE),
+		"book_doctype": DocTypes.BOOK,
+		"statuses": status.options.split("\n"),
+	}

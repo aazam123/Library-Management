@@ -3,19 +3,41 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import cint
 
+from library_management.constants import (
+	OPEN_REQUEST_STATUSES,
+	BookRequestStatus,
+	DocTypes,
+	StockEntryType,
+)
+
 
 class LibraryBookRequest(Document):
+	def onload(self):
+		# Tells the form which Stock Entry its button creates; absent once the request is closed
+		if self.docstatus == 1 and self.status in OPEN_REQUEST_STATUSES:
+			self.set_onload(
+				"stock_entry",
+				{
+					"doctype": DocTypes.STOCK_ENTRY,
+					"values": {
+						"entry_type": StockEntryType.PURCHASE,
+						"quantity": self.quantity,
+						"remarks": _("Against Book Request {0}").format(self.name),
+					},
+				},
+			)
+
 	def validate(self):
 		if cint(self.quantity) <= 0:
 			frappe.throw(_("Quantity must be greater than zero."))
 
 		if self.isbn:
 			existing = frappe.db.exists(
-				"Library Book Request",
+				DocTypes.BOOK_REQUEST,
 				{
 					"isbn": self.isbn,
 					"requested_by": self.requested_by,
-					"status": ("in", ["Pending", "Approved", "Ordered"]),
+					"status": ("in", OPEN_REQUEST_STATUSES),
 					"docstatus": ("!=", 2),
 					"name": ("!=", self.name),
 				},
@@ -27,36 +49,56 @@ class LibraryBookRequest(Document):
 					)
 				)
 
-		if self.status == "Received" and not self.linked_book:
+	def on_submit(self):
+		if self.status == BookRequestStatus.PENDING:
+			self.db_set("status", BookRequestStatus.APPROVED)
+
+	def on_update_after_submit(self):
+		if self.status == BookRequestStatus.RECEIVED and not self.linked_book:
 			frappe.msgprint(
 				_("Tip: Link the newly created Book in 'Linked Book' to notify the member automatically."),
 				indicator="blue",
 			)
 
-	def on_submit(self):
-		if self.status == "Pending":
-			self.db_set("status", "Approved")
-
-	def on_update_after_submit(self):
-		if self.status == "Received" and self.linked_book:
-			self.notify_member_book_arrived()
+		# Only the save that completes the arrival sends the email, not every later save
+		if self.has_arrived() and not self.get_doc_before_save().has_arrived():
+			self.queue_arrival_email()
 
 	def on_cancel(self):
-		self.db_set("status", "Rejected")
+		self.db_set("status", BookRequestStatus.REJECTED)
 
-	def notify_member_book_arrived(self):
-		member_email, member_name = frappe.db.get_value(
-			"Library Member", self.requested_by, ["email", "full_name"]
-		)
-		if not member_email:
+	def has_arrived(self):
+		return self.status == BookRequestStatus.RECEIVED and bool(self.linked_book)
+
+	def queue_arrival_email(self):
+		"""Email from a background job: a missing Email Account must never stop the save."""
+		if not frappe.db.get_single_value(DocTypes.SETTINGS, "send_request_notifications"):
 			return
+		if not frappe.db.get_value(DocTypes.MEMBER, self.requested_by, "email"):
+			return
+		frappe.enqueue(send_arrival_email, queue="short", enqueue_after_commit=True, request=self.name)
 
-		frappe.sendmail(
-			recipients=[member_email],
-			subject=_("Your Requested Book Is Now Available: {0}").format(self.book_title),
-			message=_(
-				"<p>Hi {0},</p>"
-				"<p>The book you requested (<b>{1}</b>) has arrived and been added to our library catalog as <b>{2}</b>.</p>"
-				"<p>You can visit the library to borrow it.</p>"
-			).format(member_name or "Member", self.book_title, self.linked_book),
-		)
+
+def send_arrival_email(request):
+	"""Background job: tell the member that the requested book is in the catalog."""
+	doc = frappe.get_doc(DocTypes.BOOK_REQUEST, request)
+	if not doc.has_arrived():
+		# changed or cancelled before the job ran
+		return
+
+	settings = frappe.get_single(DocTypes.SETTINGS)
+	full_name, email = frappe.db.get_value(DocTypes.MEMBER, doc.requested_by, ["full_name", "email"])
+	frappe.sendmail(
+		recipients=[email],
+		subject=f"{settings.request_subject} - {doc.book_title}",
+		template="book_arrived",
+		args={
+			"full_name": full_name,
+			"message": settings.request_message,
+			"book_title": doc.book_title,
+			"book": doc.linked_book,
+			"library_name": settings.library_name,
+		},
+		reference_doctype=doc.doctype,
+		reference_name=doc.name,
+	)

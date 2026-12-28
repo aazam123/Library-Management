@@ -7,7 +7,10 @@ from library_management.constants import (
 	OPTION_SOURCES,
 	DocTypes,
 	ReportMode,
+	Reports,
+	Workspaces,
 )
+from library_management.report_config import load_report_config
 
 
 def ensure_settings_defaults():
@@ -33,11 +36,16 @@ def verify_constants():
 		if declared != options:
 			problems.append(f"{cls.__name__} {sorted(declared)} != {doctype}.{fieldname} options {sorted(options)}")
 
-	with open(frappe.get_app_path("library_management", "library_management", "report", "overdue_books_and_fines", "report_config.json")) as f:
-		modes = set(json.load(f)["report_modes"])
+	modes = set(load_report_config(Reports.OVERDUE)["report_modes"])
 	declared = {v for k, v in vars(ReportMode).items() if not k.startswith("_")}
 	if declared != modes:
 		problems.append(f"ReportMode {sorted(declared)} != report_config.json report_modes {sorted(modes)}")
+
+	for cls, doctype in ((DocTypes, "DocType"), (Reports, "Report"), (Workspaces, "Workspace")):
+		declared = {v for k, v in vars(cls).items() if not k.startswith("_")}
+		missing = declared - set(frappe.get_all(doctype, filters={"name": ("in", declared)}, pluck="name"))
+		if missing:
+			problems.append(f"{cls.__name__}: no {doctype} named {sorted(missing)}")
 
 	# Number card / chart filters are stored as data; make sure every Select value they filter on still exists
 	for doctype in ("Number Card", "Dashboard Chart"):

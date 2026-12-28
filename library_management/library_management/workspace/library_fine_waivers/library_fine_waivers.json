@@ -12,7 +12,7 @@
  "for_user": "",
  "parent_page": "",
  "creation": "2026-12-28 11:04:39.077231",
- "modified": "2026-12-28 13:00:29.449683",
+ "modified": "2026-12-28 16:38:12.674170",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -25,7 +25,8 @@
    "link_to": "Library Fine Waiver",
    "label": "New Fine Waiver",
    "doc_view": "New",
-   "color": "Pink"
+   "color": "Pink",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -33,7 +34,8 @@
    "label": "Drafts to Submit",
    "doc_view": "List",
    "color": "Orange",
-   "stats_filter": "[[\"Library Fine Waiver\", \"status\", \"=\", \"Draft\"]]"
+   "stats_filter": "[[\"Library Fine Waiver\", \"status\", \"=\", \"Draft\"]]",
+   "icon": "draft"
   },
   {
    "type": "DocType",
@@ -41,7 +43,8 @@
    "label": "All Fine Waivers",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Fine Waiver\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Fine Waiver\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   }
  ],
  "links": [],

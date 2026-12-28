@@ -35,7 +35,10 @@
   "send_renewal_notifications",
   "renewal_subject",
   "renewal_message",
+  "renewal_months",
   "renewal_due_days",
+  "notice_section",
+  "notice_subject",
   "portal_section",
   "portal_page_size",
   "portal_requests_per_hour",
@@ -234,12 +237,32 @@
    "default": "Your library membership has been renewed."
   },
   {
+   "fieldname": "renewal_months",
+   "fieldtype": "Int",
+   "label": "Renewal Period (Months)",
+   "default": "12",
+   "non_negative": 1,
+   "description": "Suggested length of a renewed membership"
+  },
+  {
    "fieldname": "renewal_due_days",
    "fieldtype": "Int",
    "label": "Due for Renewal Within (Days)",
    "default": "30",
    "non_negative": 1,
    "description": "Memberships ending within these days, or already ended, count as due for renewal on the dashboard"
+  },
+  {
+   "fieldname": "notice_section",
+   "fieldtype": "Section Break",
+   "label": "Notice Email"
+  },
+  {
+   "default": "[Library Notice]",
+   "description": "The notice title is added after this",
+   "fieldname": "notice_subject",
+   "fieldtype": "Data",
+   "label": "Notice Subject"
   },
   {
    "fieldname": "portal_section",
@@ -271,7 +294,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-28 10:58:14.609483",
+ "modified": "2026-12-28 17:47:00.000000",
  "modified_by": "Administrator",
  "module": "library_management",
  "name": "Library Settings",

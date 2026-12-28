@@ -1,8 +1,9 @@
 import frappe
 from frappe.utils import add_days, cint, flt, getdate, nowdate
 
-from library_management.constants import REPORT_NAME, DocTypes, ReportMode, Tables, TxType
+from library_management.constants import DocTypes, ReportMode, Reports, Tables, TxType
 from library_management.fines import SETTLEMENTS
+from library_management.library_management.doctype.library_book_review.library_book_review import get_max_stars
 from library_management.library_management.report.overdue_books_and_fines.overdue_books_and_fines import (
 	get_overdue_rows,
 )
@@ -10,7 +11,7 @@ from library_management.library_management.report.overdue_books_and_fines.overdu
 
 def _report_route(mode):
 	"""Where clicking a custom card goes: the report, pre-set to the matching mode."""
-	return {"route": ["query-report", REPORT_NAME], "route_options": {"report_mode": mode}}
+	return {"route": ["query-report", Reports.OVERDUE], "route_options": {"report_mode": mode}}
 
 
 @frappe.whitelist()
@@ -53,9 +54,8 @@ def get_average_rating():
 	"""Number Card (Custom): mean of all reviews, in stars."""
 	frappe.has_permission(DocTypes.BOOK_REVIEW, throw=True)
 	average = frappe.db.sql(f"SELECT AVG(rating) FROM {Tables.BOOK_REVIEW}")[0][0]
-	stars = cint(frappe.get_meta(DocTypes.BOOK_REVIEW).get_field("rating").options) or 5
 	return {
-		"value": flt(flt(average) * stars, 1),
+		"value": flt(flt(average) * get_max_stars(), 1),
 		"fieldtype": "Float",
 		"precision": 1,
 		"route": ["List", DocTypes.BOOK_REVIEW],

@@ -3,10 +3,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate, nowdate
 
-from library_management.constants import BookStatus, DocTypes, TransferStatus
-
-# Shown as the source of a book that has no location yet; the Book itself keeps an empty location
-UNASSIGNED = "Unassigned"
+from library_management.constants import UNASSIGNED_LOCATION, BookStatus, DocTypes, TransferStatus
 
 
 class LibraryBookTransfer(Document):
@@ -30,7 +27,7 @@ class LibraryBookTransfer(Document):
 			frappe.throw(_("Book {0} is currently Issued and cannot be transferred.").format(self.book))
 
 		# Runs on submit as well, so a draft saved before another transfer still records the real source
-		self.source_location = book.location or UNASSIGNED
+		self.source_location = book.location or UNASSIGNED_LOCATION
 		if is_same_location(self.target_location, self.source_location):
 			frappe.throw(_("Target Location must be different from Source Location."))
 
@@ -39,7 +36,7 @@ class LibraryBookTransfer(Document):
 		self.db_set("status", TransferStatus.TRANSFERRED)
 
 	def before_cancel(self):
-		current = self.get_locked_book().location or UNASSIGNED
+		current = self.get_locked_book().location or UNASSIGNED_LOCATION
 		if not is_same_location(current, self.target_location):
 			frappe.throw(
 				_("Book {0} is now at {1}, not {2}. Cancel its later transfer first.").format(
@@ -56,7 +53,7 @@ class LibraryBookTransfer(Document):
 		return frappe.db.get_value(DocTypes.BOOK, self.book, ["status", "location"], as_dict=True, for_update=True)
 
 	def set_book_location(self, location):
-		value = None if is_same_location(location, UNASSIGNED) else location
+		value = None if is_same_location(location, UNASSIGNED_LOCATION) else location
 		frappe.db.set_value(DocTypes.BOOK, self.book, "location", value)
 
 
@@ -68,4 +65,4 @@ def is_same_location(a, b):
 def get_source_location(book):
 	"""Current location of the book, to show it on the form before the first save."""
 	frappe.has_permission(DocTypes.BOOK, "read", doc=book, throw=True)
-	return frappe.db.get_value(DocTypes.BOOK, book, "location") or UNASSIGNED
+	return frappe.db.get_value(DocTypes.BOOK, book, "location") or UNASSIGNED_LOCATION

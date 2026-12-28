@@ -34,7 +34,7 @@
  "is_hidden": 0,
  "label": "Library",
  "links": [],
- "modified": "2026-12-28 13:04:47.298176",
+ "modified": "2026-12-28 16:38:12.674170",
  "modified_by": "Administrator",
  "module": "library_management",
  "name": "Library",
@@ -90,7 +90,8 @@
    "color": "Blue",
    "label": "Library Dashboard",
    "link_to": "Library Dashboard",
-   "type": "Dashboard"
+   "type": "Dashboard",
+   "icon": "chart"
   },
   {
    "color": "Blue",
@@ -139,7 +140,8 @@
    "label": "Overdue Books and Fines",
    "link_to": "Overdue Books and Fines",
    "report_ref_doctype": "Library Transaction",
-   "type": "Report"
+   "type": "Report",
+   "icon": "chart"
   },
   {
    "color": "Grey",

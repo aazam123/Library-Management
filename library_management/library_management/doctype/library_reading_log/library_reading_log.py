@@ -60,6 +60,7 @@ def get_member_fine_waivers(library_member):
 		limit_page_length=0,
 	)
 	return {
+		"doctype": DocTypes.FINE_WAIVER,
 		"total_waived": sum(flt(w.waived_amount) for w in waivers),
 		"count": len(waivers),
 		"waivers": waivers,

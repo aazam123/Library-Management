@@ -20,7 +20,7 @@ class LibraryTransaction(Document):
 
 	def validate(self):
 		if self.type not in (TxType.ISSUE, TxType.RETURN):
-			frappe.throw(_("Transaction Type must be either Issue or Return."))
+			frappe.throw(_("Transaction Type must be either {0} or {1}.").format(_(TxType.ISSUE), _(TxType.RETURN)))
 
 		if not self.date:
 			frappe.throw(_("Transaction Date is required."))

@@ -17,6 +17,14 @@ function set_accent(element, page) {
 	element.style.setProperty("--accent-strong", `var(--${color}-700, var(--blue-700))`);
 }
 
+// The Icon of a Workspace Shortcut picks its look in library_management.bundle.css
+frappe.widget.widget_factory.shortcut = class LibraryShortcut extends frappe.widget.widget_factory.shortcut {
+	set_actions() {
+		super.set_actions();
+		if (this.icon && !this.in_customize_mode) this.widget.attr("data-shortcut-icon", this.icon);
+	}
+};
+
 frappe.views.Workspace = class LibraryWorkspace extends frappe.views.Workspace {
 	show_page(page) {
 		const workspace =

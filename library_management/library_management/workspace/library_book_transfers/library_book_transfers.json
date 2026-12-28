@@ -12,7 +12,7 @@
  "for_user": "",
  "parent_page": "",
  "creation": "2026-12-28 11:38:02.272113",
- "modified": "2026-12-28 13:00:29.438849",
+ "modified": "2026-12-28 16:38:12.674170",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "docstatus": 0,
@@ -25,7 +25,8 @@
    "link_to": "Library Book Transfer",
    "label": "New Book Transfer",
    "doc_view": "New",
-   "color": "Green"
+   "color": "Green",
+   "icon": "new"
   },
   {
    "type": "DocType",
@@ -33,7 +34,8 @@
    "label": "Drafts to Submit",
    "doc_view": "List",
    "color": "Orange",
-   "stats_filter": "[[\"Library Book Transfer\", \"status\", \"=\", \"Draft\"]]"
+   "stats_filter": "[[\"Library Book Transfer\", \"status\", \"=\", \"Draft\"]]",
+   "icon": "draft"
   },
   {
    "type": "DocType",
@@ -41,7 +43,8 @@
    "label": "All Book Transfers",
    "doc_view": "List",
    "color": "Grey",
-   "stats_filter": "[[\"Library Book Transfer\", \"name\", \"is\", \"set\"]]"
+   "stats_filter": "[[\"Library Book Transfer\", \"name\", \"is\", \"set\"]]",
+   "icon": "list"
   }
  ],
  "links": [],
