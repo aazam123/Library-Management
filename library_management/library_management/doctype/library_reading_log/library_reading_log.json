@@ -1,6 +1,8 @@
 {
  "actions": [],
+ "allow_import": 1,
  "autoname": "format:RL-{#####}",
+ "creation": "2026-12-28 12:06:48.557664",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -19,21 +21,21 @@
   {
    "fieldname": "library_member",
    "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Library Member",
    "options": "Library Member",
    "reqd": 1,
-   "search_index": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1
+   "search_index": 1
   },
   {
+   "default": "Reading Hall",
    "fieldname": "section",
    "fieldtype": "Select",
-   "label": "Section",
-   "options": "Reading Hall\nReference Desk\nDigital Lab\nPeriodicals",
-   "default": "Reading Hall",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Section",
+   "options": "Reading Hall\nReference Desk\nDigital Lab\nPeriodicals"
   },
   {
    "fieldname": "seat_no",
@@ -45,13 +47,13 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "Now",
    "fieldname": "check_in",
    "fieldtype": "Datetime",
+   "in_list_view": 1,
    "label": "Check In",
-   "default": "Now",
-   "reqd": 1,
    "no_copy": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "check_out",
@@ -62,23 +64,23 @@
   {
    "fieldname": "hours_spent",
    "fieldtype": "Float",
+   "in_list_view": 1,
    "label": "Hours Spent",
-   "precision": "2",
-   "read_only": 1,
    "no_copy": 1,
-   "in_list_view": 1
+   "precision": "2",
+   "read_only": 1
   },
   {
+   "default": "Checked In",
    "fieldname": "status",
    "fieldtype": "Select",
-   "label": "Status",
-   "options": "Checked In\nChecked Out",
-   "default": "Checked In",
-   "read_only": 1,
-   "no_copy": 1,
-   "search_index": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Checked In\nChecked Out",
+   "read_only": 1,
+   "search_index": 1
   },
   {
    "fieldname": "waiver_section",
@@ -92,38 +94,38 @@
   }
  ],
  "links": [],
- "creation": "2026-12-28 12:06:48.557664",
- "modified": "2026-12-28 15:29:10.599983",
+ "modified": "2026-12-28 15:51:16.041805",
  "modified_by": "Administrator",
- "owner": "Administrator",
  "module": "library_management",
  "name": "Library Reading Log",
- "naming_rule": "Expression",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
  "permissions": [
   {
-   "read": 1,
-   "write": 1,
    "create": 1,
-   "report": 1,
+   "delete": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
    "share": 1,
-   "delete": 1,
-   "role": "System Manager"
+   "write": 1
   },
   {
-   "read": 1,
-   "write": 1,
    "create": 1,
-   "report": 1,
+   "email": 1,
    "export": 1,
    "print": 1,
-   "email": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Librarian",
    "share": 1,
-   "role": "Librarian"
+   "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
